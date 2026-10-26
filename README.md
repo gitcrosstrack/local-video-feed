@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/media/hero.png" alt="Local Video Feed · 你的片库，换个刷法。" width="100%">
+  <img src="docs/media/hero.png" alt="Local Video Feed · 本地硬盘，秒变视频流。" width="100%">
 </p>
 
 <p align="center">
-  <strong>刷片段，看整部。</strong><br>
+  <strong>本地硬盘，秒变视频流。</strong><br>
   把硬盘、U 盘与 NAS 里的视频，变成随手就能发现精彩的 Android Feed。
 </p>
 
@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/License-Apache--2.0-fe2c55" alt="Apache 2.0">
 </p>
 
-<a href="https://github.com/gitcrosstrack/local-video-feed/blob/main/docs/media/promo.mp4"><img src="docs/media/preview.gif" alt="真实 Android 界面：浏览片段，进入独立播放器观看整部视频。" width="100%"></a>
+<a href="https://github.com/gitcrosstrack/local-video-feed/blob/main/docs/media/promo.mp4"><img src="docs/media/preview.gif" alt="硬盘里的文件变成视频流：刷片段，看整部。" width="100%"></a>
 
 ## 让片库流动起来
 

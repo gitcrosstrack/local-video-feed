@@ -1,6 +1,6 @@
 # Local Video Feed
 
-**Swipe a clip. Stay for the whole video.**
+**Your hard drive. Now a video feed.**
 
 Turn videos on your disks, USB drives and NAS into a scrollable Android feed. Discover virtual clips, then open the full player at the same playback position.
 

@@ -1,8 +1,9 @@
-Local Video Feed — 10-second launch film
+Local Video Feed — 10-second flash-cut film
 
 Product UI and logo: Local Video Feed project, Apache License 2.0.
 Screenshots: actual Android application, 0.1.4-dev source; isolated demo installation.
 Demo movie imagery: original procedural landscape, landscape.html; created for this film.
+HDD illustration, file-to-card animation and six moving cover artworks: original procedural graphics in scene.html.
 Motion direction, drawing code, score and sound effects: original for this project; Apache License 2.0.
 
 Noto Sans SC font subsets: Google / Adobe / Noto contributors, SIL Open Font License 1.1.
@@ -12,7 +13,7 @@ The font subsets include only the film's text; no proprietary font file is redis
 
 Style research (guidance only, not film assets or demo code):
 https://github.com/lemomo-ai/lemo-opuscar/tree/413a6bd6d78ebd3bdd5abaec9538a26867f890df
-dark-keynote, living-screencast, swiss-motion STYLE.md; AGENTS.md and DIRECTOR.md.
+kino-montage STYLE.md (rhythmic cuts, directional wipes and high contrast); original product treatment in TREATMENT.md. Earlier UI material research: living-screencast.
 No third-party movie footage, commercial music, AI-generated footage, or personal library material is used.
 
 Tools: Chromium / Playwright capture; FFmpeg H.264 and AAC encoding.

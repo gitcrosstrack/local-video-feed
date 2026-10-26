@@ -1,6 +1,6 @@
-# Local Video Feed · 10-second launch film
+# Local Video Feed · 10-second flash-cut film
 
-1920×1080, 30 fps, H.264/AAC. Original score, real Android screenshots, original demo movie artwork.
+本地硬盘 → 文件翻成视频卡片 → 连续上滑 → 完整播放。150 BPM 的原创节拍、文件咔嗒声与滑动音效，配合黑白粉撞色、巨字和快速切镜。1920×1080, 30 fps, H.264/AAC.
 
 The interface screenshots were captured from an isolated `org.localvideofeed.promo` build of the current Android source. The only code change was its application ID. The temporary installation and USB forwarding were removed after capture. The normal app's data was not changed.
 
