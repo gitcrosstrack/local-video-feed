@@ -1,0 +1,9 @@
+.git
+work
+dist
+outputs
+android/.gradle
+android/**/build
+**/*.db*
+**/local.properties
+config.local.json

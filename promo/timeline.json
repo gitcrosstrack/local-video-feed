@@ -1,0 +1,16 @@
+{
+  "width": 1920, "height": 1080, "fps": 30, "duration": 10, "bpm": 120,
+  "shots": [
+    {"start": 0, "end": 2, "title": "你的片库，换个刷法。", "shot": "hero"},
+    {"start": 2, "end": 5, "title": "刷片段。", "shot": "feed"},
+    {"start": 5, "end": 8, "title": "看整部。", "shot": "player"},
+    {"start": 8, "end": 10, "title": "Local Video Feed", "shot": "brand"}
+  ],
+  "events": [
+    {"time": 0.35, "kind": "land"},
+    {"time": 2.4, "kind": "swipe"},
+    {"time": 5.0, "kind": "click"},
+    {"time": 5.3, "kind": "expand"},
+    {"time": 8.0, "kind": "resolve"}
+  ]
+}

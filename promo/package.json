@@ -1,0 +1,8 @@
+{
+  "name": "local-video-feed-promo",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {"build": "sh build.sh"},
+  "dependencies": {"playwright": "1.59.1"}
+}

@@ -1,0 +1,12 @@
+{
+  "listen": "127.0.0.1:8090",
+  "database": "state/catalog.db",
+  "tokenHash": "",
+  "segmentDurationMs": 300000,
+  "scanIntervalSeconds": 900,
+  "ffprobe": "ffprobe",
+  "maxStreams": 4,
+  "sources": [
+    { "id": "usb", "name": "USB 媒体库", "rootPath": "/mnt/usb/videos" }
+  ]
+}

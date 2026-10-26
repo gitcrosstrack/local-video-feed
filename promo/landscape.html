@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#09151c}canvas{display:block}</style><canvas id="film"></canvas>
+<script>
+const c=document.querySelector('canvas'),ctx=c.getContext('2d');
+const fract=x=>x-Math.floor(x),noise=n=>fract(Math.sin(n*127.1+13.4)*43758.5453);
+window.renderFrame=({width=1280,height=720,frame=0,fps=30})=>{
+ c.width=width;c.height=height;ctx.scale(width/1280,height/720);const t=frame/fps;
+ const g=ctx.createLinearGradient(0,0,0,720);g.addColorStop(0,'#091c31');g.addColorStop(.48,'#397b90');g.addColorStop(.7,'#c2d6cd');g.addColorStop(1,'#203945');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);
+ const moon=ctx.createRadialGradient(924,158,5,924,158,180);moon.addColorStop(0,'#fff8dc');moon.addColorStop(.15,'#fff7df');moon.addColorStop(.17,'#e5e8d2');moon.addColorStop(.22,'#d1e5dc66');moon.addColorStop(1,'#cedad800');ctx.fillStyle=moon;ctx.fillRect(700,0,480,400);
+ for(let i=0;i<80;i++){let x=noise(i)*1280,y=noise(i+300)*290;ctx.globalAlpha=.18+noise(i+600)*.5;ctx.fillStyle='#e8f5ff';ctx.fillRect(x,y,1.5,1.5)}ctx.globalAlpha=1;
+ const ridge=(base,amp,col,seed)=>{ctx.beginPath();ctx.moveTo(0,720);for(let x=0;x<=1280;x+=8){let y=base-Math.sin(x*.004+seed)*amp-Math.sin(x*.009+seed*2)*amp*.24;ctx.lineTo(x,y)}ctx.lineTo(1280,720);ctx.closePath();ctx.fillStyle=col;ctx.fill()};
+ ridge(420,120,'#5e8b95',.8);ridge(470,125,'#315d6b',3.7);ridge(562,160,'#173f4e',1.9);
+ ctx.beginPath();ctx.moveTo(680,430);ctx.bezierCurveTo(560,470,950,510,720,585);ctx.bezierCurveTo(460,650,600,680,360,720);ctx.lineTo(940,720);ctx.bezierCurveTo(1110,620,630,590,810,540);ctx.bezierCurveTo(970,480,650,470,705,430);ctx.fillStyle='#9bbfbd';ctx.fill();
+ for(let i=0;i<45;i++){let y=500+i*5,x=650+Math.sin(i*.27)*80;ctx.globalAlpha=.07+noise(i)*.12;ctx.fillStyle='#e5f3db';ctx.fillRect(x+Math.sin(t*.7+i)*20,y,40+i*3,1)}ctx.globalAlpha=1;
+ ridge(730,145,'#0b2331',4.5);
+ const fog=ctx.createLinearGradient(0,400,0,720);fog.addColorStop(0,'#7db4bb00');fog.addColorStop(.6,'#8cbbc222');fog.addColorStop(1,'#10283300');ctx.fillStyle=fog;ctx.fillRect(0,400,1280,320);
+};window.videoReady=Promise.resolve();
+</script>

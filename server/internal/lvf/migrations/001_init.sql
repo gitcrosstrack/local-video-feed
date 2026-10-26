@@ -1,0 +1,10 @@
+CREATE TABLE sources(id TEXT PRIMARY KEY, name TEXT NOT NULL, root TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', last_scan_at TEXT NOT NULL DEFAULT '', error TEXT NOT NULL DEFAULT '');
+CREATE TABLE assets(id TEXT PRIMARY KEY, source_id TEXT NOT NULL REFERENCES sources(id), relative_path TEXT NOT NULL, size INTEGER NOT NULL, mtime INTEGER NOT NULL, duration_ms INTEGER NOT NULL, metadata TEXT NOT NULL, available INTEGER NOT NULL, seen TEXT NOT NULL, indexed_at TEXT NOT NULL, UNIQUE(source_id,relative_path));
+CREATE INDEX assets_source_seen ON assets(source_id,seen);
+CREATE TABLE segments(id TEXT PRIMARY KEY, asset_id TEXT NOT NULL REFERENCES assets(id) ON DELETE CASCADE, segment_index INTEGER NOT NULL, start_ms INTEGER NOT NULL, end_ms INTEGER NOT NULL);
+CREATE INDEX segments_asset ON segments(asset_id,segment_index);
+CREATE TABLE state(asset_id TEXT PRIMARY KEY REFERENCES assets(id), position_ms INTEGER NOT NULL DEFAULT 0, completed INTEGER NOT NULL DEFAULT 0, liked INTEGER NOT NULL DEFAULT 0, favorite INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0, last_played_at TEXT NOT NULL DEFAULT '', updated_at TEXT NOT NULL);
+CREATE INDEX state_history ON state(last_played_at DESC);
+CREATE TABLE feed_sessions(id TEXT PRIMARY KEY, created_at TEXT NOT NULL);
+CREATE TABLE feed_entries(session_id TEXT NOT NULL REFERENCES feed_sessions(id) ON DELETE CASCADE, position INTEGER NOT NULL, segment_id TEXT NOT NULL, asset_id TEXT NOT NULL, start_ms INTEGER NOT NULL, end_ms INTEGER NOT NULL, PRIMARY KEY(session_id,position));
+CREATE TABLE exposures(segment_id TEXT PRIMARY KEY, completed_at TEXT NOT NULL);
