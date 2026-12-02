@@ -1,122 +1,76 @@
 {
-  "duration": 10,
-  "fps": 30,
+  "title": "Local Video Feed — Obsidian & Champagne 8s Promo",
+  "duration": 8.0,
+  "fps": 60,
   "width": 1920,
   "height": 1080,
   "bpm": 150,
+  "palette": {
+    "void": "#070706",
+    "canvas": "#0C0B0A",
+    "surface": "#151412",
+    "raised": "#1F1D1A",
+    "ivory": "#F3EFE6",
+    "secondary": "#A6A095",
+    "champagne": "#D6B57C",
+    "champagneBright": "#F4DFB6",
+    "crimson": "#D65A5A",
+    "sage": "#68B68A"
+  },
   "shots": [
     {
-      "start": 0,
-      "end": 1.2,
-      "title": "本地硬盘",
-      "shot": "drive"
+      "id": "awakening",
+      "start": 0.0,
+      "end": 1.6,
+      "headline": "本地硬盘",
+      "subhead": "HDD · USB · NAS 原文件 HTTP Range 零拷贝直传"
     },
     {
-      "start": 1.2,
-      "end": 2.4,
-      "title": "秒变",
-      "shot": "transform"
+      "id": "morph",
+      "start": 1.6,
+      "end": 3.2,
+      "headline": "秒变视频流",
+      "subhead": "虚拟片段毫秒级编排 · 不切片 · 不转码"
     },
     {
-      "start": 2.4,
-      "end": 3.6,
-      "title": "本地视频流",
-      "shot": "stream"
+      "id": "spatial_feed",
+      "start": 3.2,
+      "end": 5.0,
+      "headline": "随手刷 · 沉浸交互",
+      "subhead": "3D 空间透视翻页 · 双击粒子心动 · 长按 2.0× 灵动声波"
     },
     {
-      "start": 3.6,
-      "end": 5.6,
-      "title": "刷起来 → 再滑 → 再发现 → 喜欢 → 看整部",
-      "shot": "swipe",
-      "word_interval": 0.4
+      "id": "cinema_full",
+      "start": 5.0,
+      "end": 6.6,
+      "headline": "看中哪段，无缝续播整部",
+      "subhead": "实时流光溢彩银幕 · 徕卡 35mm 游标刻度进度尺"
     },
     {
-      "start": 5.6,
-      "end": 7.6,
-      "title": "喜欢，就看整部。",
-      "shot": "full"
-    },
-    {
-      "start": 7.6,
-      "end": 8.4,
-      "title": "本地，也能刷。",
-      "shot": "punch"
-    },
-    {
-      "start": 8.4,
-      "end": 10,
-      "title": "本地硬盘，秒变视频流。",
-      "shot": "brand"
+      "id": "brand_finale",
+      "start": 6.6,
+      "end": 8.0,
+      "headline": "本地硬盘，秒变视频流。",
+      "subhead": "LOCAL VIDEO FEED · 私人影院，即刻点亮"
     }
   ],
   "events": [
-    {
-      "time": 0.0,
-      "kind": "spin"
-    },
-    {
-      "time": 0.2,
-      "kind": "file"
-    },
-    {
-      "time": 0.4,
-      "kind": "file"
-    },
-    {
-      "time": 0.6,
-      "kind": "file"
-    },
-    {
-      "time": 0.8,
-      "kind": "file"
-    },
-    {
-      "time": 1.2,
-      "kind": "impact"
-    },
-    {
-      "time": 2.4,
-      "kind": "impact"
-    },
-    {
-      "time": 3.6,
-      "kind": "swipe"
-    },
-    {
-      "time": 4.0,
-      "kind": "swipe"
-    },
-    {
-      "time": 4.4,
-      "kind": "swipe"
-    },
-    {
-      "time": 4.8,
-      "kind": "swipe"
-    },
-    {
-      "time": 5.2,
-      "kind": "swipe"
-    },
-    {
-      "time": 5.6,
-      "kind": "expand"
-    },
-    {
-      "time": 6.0,
-      "kind": "impact"
-    },
-    {
-      "time": 7.6,
-      "kind": "stamp"
-    },
-    {
-      "time": 8.0,
-      "kind": "stamp"
-    },
-    {
-      "time": 8.4,
-      "kind": "resolve"
-    }
+    { "time": 0.02, "kind": "flare_ignite" },
+    { "time": 0.12, "kind": "spin_up" },
+    { "time": 0.36, "kind": "data_tick" },
+    { "time": 0.62, "kind": "data_tick" },
+    { "time": 0.88, "kind": "data_tick" },
+    { "time": 1.32, "kind": "riser_short" },
+    { "time": 1.60, "kind": "morph_impact" },
+    { "time": 1.85, "kind": "card_cascade" },
+    { "time": 2.10, "kind": "card_cascade" },
+    { "time": 2.40, "kind": "sub_pulse" },
+    { "time": 3.20, "kind": "deck_enter" },
+    { "time": 3.62, "kind": "swipe_3d" },
+    { "time": 4.08, "kind": "swipe_3d" },
+    { "time": 4.44, "kind": "heart_burst" },
+    { "time": 5.00, "kind": "cinema_expand" },
+    { "time": 5.38, "kind": "vernier_scroll" },
+    { "time": 6.60, "kind": "finale_resolve" }
   ]
 }

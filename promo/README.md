@@ -1,17 +1,24 @@
-# Local Video Feed · 10-second flash-cut film
+# Local Video Feed · 8 秒影院级代码渲染宣传片
 
-本地硬盘 → 文件翻成视频卡片 → 连续上滑 → 完整播放。150 BPM 的原创节拍、文件咔嗒声与滑动音效，配合黑白粉撞色、巨字和快速切镜。1920×1080, 30 fps, H.264/AAC.
+围绕 **Warm Obsidian & Champagne（暖炭黑 × 象牙白 × 香槟金）** 视觉体系，通过纯代码（WebGL2 变形宽银幕光束着色器 + Canvas 2D/2.5D 空间合成 + Python 48kHz 程序化配乐与交互拟音）确定性生成 8 秒 60fps 全高清宣传片：
 
-The interface screenshots were captured from an isolated `org.localvideofeed.promo` build of the current Android source. The only code change was its application ID. The temporary installation and USB forwarding were removed after capture. The normal app's data was not changed.
+- **规格**：`1920×1080` · `60 fps`（480 帧）· `8.00s` · `H.264 (yuv420p)` + `AAC 48kHz Stereo`（`-14 LUFS` 响度标准化，真峰值 `<= -1.5 dBTP`）
+- **五幕叙事（150 BPM 帧级对齐）**：
+  1. `0.00s – 1.60s` **本地硬盘唤醒**：CNC 暗钛金属盘体旋转、光纤数据轨迹与液态玻璃技术铭牌（`HTTP 206` 零拷贝直传）。
+  2. `1.60s – 3.20s` **秒变本地视频流**：原始媒体分片穿过香槟金激光裂隙，实时转化为五列交错奔流的 3D 空间影片卡片。
+  3. `3.20s – 5.00s` **随手刷 · 沉浸交互**：展示新版 Android 旗舰界面——3D 空间透视翻页、实时流光溢彩背景、灵动岛 `2.0×` 动态声波胶囊、指尖双击冲击波粒子与底部液态玻璃导航栏。
+  4. `5.00s – 6.60s` **无缝续播整部**：点击「完整视频」平滑展开宽银幕影院舞台，实时流光溢彩晕染四周，并滚动演示**徕卡 35mm 胶片游标刻度尺**与熔金激光进度条。
+  5. `6.60s – 8.00s` **品牌终章**：重绘光圈品牌徽标与双端空间陈列定格。
 
-Install Node.js, Python 3, FFmpeg and the local project dependencies:
+## 一键构建与校验
+
+依赖 Node.js、Playwright Chromium、Python 3 与 FFmpeg：
 
 ```sh
-npm install
-npx playwright install chromium
-sh build.sh
+sh promo/build.sh
 ```
 
-`build.sh` creates the film and inspection report one directory above this folder. Open `scene.html` through the renderer for deterministic frames. The script captures the complete page, since file-URL screenshot assets make direct Canvas export origin-tainted in Chromium.
-
-See [STYLE_BRIEF.md](STYLE_BRIEF.md), [TREATMENT.md](TREATMENT.md), [timeline.json](timeline.json) and [CREDITS](CREDITS). `score.py` creates the original soundtrack; `landscape.html` contains the original demo-film artwork. The screenshots are fixed source material; timing, framing, typography, transitions and sound are editable.
+脚本会自动：
+1. 运行 `score.py` 合成 8.00 秒 150 BPM 原创立体声电子管弦配乐与交互拟音；
+2. 通过 `tools/render.mjs` 驱动无头 Chromium 逐帧渲染 `scene.html` 中的 `#film` 画布并编码输出至 `docs/media/promo.mp4`；
+3. 调用 `tools/inspect_video.py` 校验分辨率、帧数、解码完整性、黑场与 EBU R128 响度/真峰值，输出报告至 `docs/media/video-check.json`。

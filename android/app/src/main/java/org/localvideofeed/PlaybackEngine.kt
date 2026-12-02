@@ -114,6 +114,30 @@ class VlcEngine(context: Context, private val onError: () -> Unit, sharedVlc: Li
             result
         }.getOrNull()
     }
+    /** Lightweight 96px sample for 60fps-friendly real-time Ambilight halo bleeding. */
+    fun captureAmbientFrame(contentAspect: Float): Bitmap? {
+        if (!position.ready) return null
+        fun texture(view: View): TextureView? {
+            if (view is TextureView) return view
+            if (view is ViewGroup) for (i in 0 until view.childCount) texture(view.getChildAt(i))?.let { return it }
+            return null
+        }
+        val view = layout?.let { texture(it) } ?: return null
+        if (!view.isAvailable || view.width <= 0 || view.height <= 0) return null
+        return runCatching {
+            val aspect = contentAspect.takeIf { it.isFinite() && it > 0 } ?: 16f / 9f
+            val crop = player.videoScale == MediaPlayer.ScaleType.SURFACE_BEST_FIT
+            val pictureWidth = if (crop) minOf(view.width.toFloat(), view.height * aspect) else view.width.toFloat()
+            val pictureHeight = if (crop) minOf(view.height.toFloat(), view.width / aspect) else view.height.toFloat()
+            val scale = minOf(96f / maxOf(pictureWidth, pictureHeight), 256f / maxOf(view.width, view.height))
+            val bitmap = view.getBitmap((view.width * scale).toInt().coerceAtLeast(1), (view.height * scale).toInt().coerceAtLeast(1)) ?: return@runCatching null
+            val w = (pictureWidth * scale).toInt().coerceIn(1, bitmap.width)
+            val h = (pictureHeight * scale).toInt().coerceIn(1, bitmap.height)
+            val result = Bitmap.createBitmap(bitmap, (bitmap.width - w) / 2, (bitmap.height - h) / 2, w, h)
+            if (result !== bitmap) bitmap.recycle()
+            result
+        }.getOrNull()
+    }
     override fun pause() = player.pause()
     override fun rate(value: Float) { selectedRate = value; player.setRate(value) }
     override fun release() { if (dialogOwner === this) { Dialog.setCallbacks(vlc, null); dialogOwner = null }; authToken = ""; player.setEventListener(null); player.stop(); if (attached) player.detachViews(); player.release(); if (ownsVlc) vlc.release() }

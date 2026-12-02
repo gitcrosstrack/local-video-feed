@@ -1,67 +1,1759 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>@font-face{font-family:Flash;src:url('assets/flash-900.ttf');font-weight:900}html,body{margin:0;background:#09090c;overflow:hidden}canvas{display:block}</style><canvas id="film"></canvas>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Local Video Feed · 8s Obsidian &amp; Champagne Promo</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #070706;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<canvas id="film" width="1920" height="1080"></canvas>
 <script>
-const c=document.querySelector('#film'),g=c.getContext('2d'),A={},W=1920,H=1080,P='#fe2c55',WHITE='#f6f3ed';
-const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},out=x=>1-(1-clamp(x))**4,lerp=(a,b,t)=>a+(b-a)*t,fract=x=>x-Math.floor(x),hash=x=>fract(Math.sin(x*127.1+47.2)*43758.54);
-const load=(k,u)=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{A[k]=i;ok()};i.onerror=no;i.src=u});
-const thumbs=[];
-function rr(x,y,w,h,r=20){g.beginPath();g.roundRect(x,y,w,h,r)}
-function text(s,x,y,size=120,color=WHITE,align='left',stroke=false){g.font=`900 ${size}px Flash,"Noto Sans SC",Arial,sans-serif`;g.textAlign=align;g.fillStyle=color;g.strokeStyle=color;g.lineWidth=2;if(stroke)g.strokeText(s,x,y);else g.fillText(s,x,y);g.textAlign='left'}
-function reveal(s,x,y,size,color,t){g.save();g.beginPath();g.rect(x-8,y-size*1.25,1800,size*1.5);g.clip();text(s,x+(1-out(t))*100,y+(1-out(t))*size*1.3,size,color);g.restore()}
-function logo(x,y,s){g.fillStyle=P;g.beginPath();g.arc(x+s/2,y+s/2,s/2,0,Math.PI*2);g.fill();g.fillStyle='#09090c';g.beginPath();g.moveTo(x+s*.39,y+s*.28);g.lineTo(x+s*.72,y+s*.5);g.lineTo(x+s*.39,y+s*.72);g.closePath();g.fill()}
-function base(col='#09090c'){g.fillStyle=col;g.fillRect(0,0,W,H)}
-function texture(i){const a=document.createElement('canvas');a.width=540;a.height=850;const q=a.getContext('2d');const palettes=[['#101e45','#f25372','#ffb178'],['#042b37','#15bbb2','#c3f5c9'],['#251556','#9353d1','#fe8b9c'],['#2c201c','#ed7a44','#ffd19a'],['#101827','#125576','#76e8ea'],['#151c39','#7869ff','#f0c7a4']];let p=palettes[i%6];let grad=q.createLinearGradient(0,0,0,850);grad.addColorStop(0,p[0]);grad.addColorStop(.65,p[1]);grad.addColorStop(1,p[0]);q.fillStyle=grad;q.fillRect(0,0,540,850);
- if(i%3===0){q.fillStyle=p[2];q.beginPath();q.arc(350,240,95,0,7);q.fill();for(let j=0;j<5;j++){q.fillStyle=[p[0],p[1],'#132438','#0b1622'][j%4];q.beginPath();q.moveTo(0,850);for(let x=0;x<=550;x+=8)q.lineTo(x,490+j*65+Math.sin(x*.012+j+i)*70);q.lineTo(550,850);q.fill()}q.strokeStyle=p[2]+'99';q.lineWidth=5;q.beginPath();q.moveTo(310,560);q.bezierCurveTo(210,640,520,680,220,850);q.stroke()}
- else if(i%3===1){for(let j=0;j<16;j++){const x=j*39-25,y=270+hash(j+i*20)*190,h=850-y;q.fillStyle=j%2?'#0a1726':'#0e2233';q.fillRect(x,y,33,h);for(let n=0;n<18;n++){q.fillStyle=(j+n)%3?p[2]+'88':p[1]+'88';q.fillRect(x+6,y+12+n*28,6,12);q.fillRect(x+19,y+12+n*28,6,12)}}q.strokeStyle=p[1];q.lineWidth=10;q.beginPath();q.moveTo(270,560);q.lineTo(500,850);q.moveTo(260,560);q.lineTo(40,850);q.stroke()}
- else {q.translate(270,400);for(let j=12;j>0;j--){q.save();q.rotate(j*.08);q.strokeStyle=j%2?p[2]:p[1];q.lineWidth=6;q.strokeRect(-j*23,-j*34,j*46,j*68);q.restore()}q.fillStyle=WHITE;q.beginPath();q.arc(0,0,30,0,7);q.fill()}
- return a}
-function card(x,y,w,h,id,t=0,angle=0,alpha=1){g.save();g.globalAlpha*=alpha;g.translate(x,y);g.rotate(angle);g.shadowColor='#0009';g.shadowBlur=25;g.shadowOffsetY=18;rr(-w/2,-h/2,w,h,24);g.fillStyle='#27272f';g.fill();g.shadowColor='transparent';g.save();rr(-w/2+3,-h/2+3,w-6,h-6,21);g.clip();g.drawImage(thumbs[((id%6)+6)%6],0,0,540,850,-w/2+3,-h/2+3,w-6,h-6);const v=g.createLinearGradient(0,0,0,h/2);v.addColorStop(0,'#0000');v.addColorStop(1,'#000a');g.fillStyle=v;g.fillRect(-w/2,0,w,h/2);g.restore();g.fillStyle='#fff';g.beginPath();g.moveTo(-w*.07,-h*.055);g.lineTo(w*.12,0);g.lineTo(-w*.07,h*.055);g.fill();g.fillStyle='#ffffff5c';rr(-w*.39,h*.39,w*.78,3,2);g.fill();g.fillStyle=WHITE;rr(-w*.39,h*.39,w*.78*(.2+fract(t*.08+id*.17)*.6),3,2);g.fill();g.restore()}
-function fileTile(x,y,s,id,t,turn=0){g.save();g.translate(x,y);g.rotate((id%2?1:-1)*.12*(1-turn));let w=170*s,h=230*s;g.shadowColor='#000b';g.shadowBlur=30;rr(-w/2,-h/2,w,h,12*s);g.fillStyle='#e6e8e9';g.fill();g.shadowColor='transparent';g.fillStyle='#bec1c8';g.beginPath();g.moveTo(w/2-40*s,-h/2);g.lineTo(w/2,-h/2+40*s);g.lineTo(w/2-40*s,-h/2+40*s);g.closePath();g.fill();text(['MP4','MOV','MKV'][id%3],-w*.36,h*.22,30*s,'#16181e');g.fillStyle=P;g.beginPath();g.moveTo(-22*s,-54*s);g.lineTo(30*s,-20*s);g.lineTo(-22*s,14*s);g.closePath();g.fill();g.restore()}
-function drive(cx,cy,scale,t){g.save();g.translate(cx,cy);g.rotate(-.11+Math.sin(t*1.7)*.015);g.transform(1,-.08,.14,1,0,0);g.scale(scale,scale);g.shadowColor='#000c';g.shadowBlur=80;g.shadowOffsetY=45;rr(-265,-345,530,690,36);const b=g.createLinearGradient(-280,-350,280,350);b.addColorStop(0,'#9298a1');b.addColorStop(.13,'#252831');b.addColorStop(.5,'#60656d');b.addColorStop(.8,'#1b1e25');b.addColorStop(1,'#9ca1a7');g.fillStyle=b;g.fill();g.shadowColor='transparent';rr(-252,-332,504,664,28);g.fillStyle='#11141a';g.fill();
- const platter=g.createRadialGradient(-45,-60,15,-45,-60,211);platter.addColorStop(0,'#313640');platter.addColorStop(.16,'#acb7c3');platter.addColorStop(.18,'#242a35');platter.addColorStop(.5,'#9faab5');platter.addColorStop(.7,'#323a46');platter.addColorStop(.9,'#b8c0c6');platter.addColorStop(1,'#535d6b');g.fillStyle=platter;g.beginPath();g.arc(-45,-60,207,0,7);g.fill();for(let i=0;i<16;i++){g.strokeStyle=i%2?'#fff1':'#0002';g.lineWidth=2;g.beginPath();g.arc(-45,-60,55+i*9,0,7);g.stroke()}
- g.save();g.translate(-45,-60);g.rotate(t*8);g.fillStyle='#ffffff20';g.beginPath();g.moveTo(0,0);g.arc(0,0,202,-.2,.35);g.closePath();g.fill();g.restore();g.fillStyle='#141b26';g.beginPath();g.arc(-45,-60,38,0,7);g.fill();g.strokeStyle='#a8b0b9';g.lineWidth=13;g.beginPath();g.moveTo(180,205);g.lineTo(68,-8);g.lineTo(-52,-40);g.stroke();g.strokeStyle='#f1f0e8';g.lineWidth=4;g.stroke();g.fillStyle='#626c76';g.beginPath();g.arc(180,205,34,0,7);g.fill();
- for(const [x,y] of [[-228,-306],[228,-306],[-228,305],[228,305]]){g.fillStyle='#89939e';g.beginPath();g.arc(x,y,8,0,7);g.fill();g.strokeStyle='#1b212a';g.lineWidth=2;g.beginPath();g.moveTo(x-4,y);g.lineTo(x+4,y);g.stroke()}
- g.fillStyle=P;rr(-205,250,220,38,6);g.fill();text('LOCAL',-190,278,26,'#09090c');g.fillStyle='#dbca89';for(let i=0;i<12;i++)g.fillRect(50+i*10,326,6,18);g.restore()}
-function phone(x,y,w,h,t){g.save();g.translate(x,y);g.rotate(-.055);g.shadowColor='#000b';g.shadowBlur=65;rr(-w/2,-h/2,w,h,44);g.fillStyle='#7c7e87';g.fill();g.shadowColor='transparent';rr(-w/2+4,-h/2+4,w-8,h-8,40);g.fillStyle='#060607';g.fill();g.save();rr(-w/2+9,-h/2+10,w-18,h-20,32);g.clip();let sw=clamp((t-4)/.22),img=A.feedA;g.drawImage(img,0,60,img.width,img.height-100,-w/2+9,-h/2+10,w-18,h-20);if(sw>0){g.save();g.beginPath();g.rect(-w/2+9,-h*.41,w-18,h*.82);g.clip();g.drawImage(A.feedB,0,260,A.feedB.width,1900,-w/2+9,-h*.41+(1-sw)*h*.82,w-18,h*.82);g.restore()}g.restore();g.restore()}
-function stream(t,alpha=1,velocity=1){g.save();g.globalAlpha*=alpha;for(let lane=0;lane<5;lane++){let x=135+lane*420,scale=lane===2?1:.76,h=540*scale,w=330*scale;for(let j=-1;j<4;j++){const travel=-((t*velocity*600+lane*170)%(h+65));const y=j*(h+65)+travel-140;card(x,y,w,h,lane*2+j,t,(lane-2)*.045,.9)}}g.restore()}
-function full(x,y,w,h,a){g.save();g.globalAlpha*=a;g.shadowColor='#000b';g.shadowBlur=70;rr(x,y,w,h,26);g.fillStyle='#6c7078';g.fill();g.shadowColor='transparent';g.save();rr(x+4,y+4,w-8,h-8,22);g.clip();g.drawImage(A.player,0,0,A.player.width,A.player.height,x+4,y+4,w-8,h-8);g.restore();g.restore()}
-function hit(t){let v=0;for(const k of [0,1.2,2.4,3.6,5.6,7.6,8.4])if(t>=k)v+=Math.sin((t-k)*85)*6*Math.exp(-(t-k)*22);return v}
-window.videoReady=Promise.all([load('feedA','assets/feed-a.png'),load('feedB','assets/feed-b.png'),load('player','assets/player.png'),document.fonts.load('900 100px Flash'),document.fonts.ready]).then(()=>{for(let i=0;i<6;i++)thumbs.push(texture(i))});
-window.renderFrame=({frame,fps,width,height})=>{
- const t=frame/fps;c.width=width;c.height=height;g.scale(width/W,height/H);base();g.save();g.translate(hit(t),hit(t)*.5);
- if(t<1.2){
-  g.strokeStyle='#ffffff05';g.lineWidth=3;text('LOCAL',80,1015,480,'#ffffff08','left',true);
-  const e=out(t/.45);for(let i=0;i<5;i++){const u=out((t-i*.07)/.22);fileTile(1350+Math.sin(i*2)*350,180+i*156-(1-u)*500,.67,i,t)}
-  drive(1240,545,.91+e*.04,t);reveal('本地',100,370,235,WHITE,t/.18);reveal('硬盘',100,650,235,WHITE,(t-.12)/.18);
-  g.fillStyle=P;g.fillRect(115,710,155*e,14);text('HDD / USB / NAS',112,825,35,'#a8a8b1');
- }else if(t<2.4){
-  const q=t-1.2;base(q<.4?P:'#09090c');const black=q<.4;
-  g.save();g.globalAlpha=.35;drive(lerp(1260,180,ease(q/1.1)),580,.62,t);g.restore();
-  for(let i=0;i<10;i++){let p=clamp((q-i*.035)/.8),x=lerp(300+i*25,1450+(i%3)*220,out(p)),y=lerp(600,80+i*108,ease(p)),turn=ease((p-.2)/.5);if(turn<.5)fileTile(x,y,.6,i,t);else card(x,y,140,210,i,t,(1-turn)*1.3,.8)}
-  g.save();g.translate(950,620);g.rotate(-.055);const s=.85+.15*out(q/.16);g.scale(s,s);text('秒变',0,120,470,black?'#09090c':WHITE,'center');g.restore();
- }else if(t<3.6){
-  const q=t-2.4;g.save();g.translate(400,-q*95);stream(t,.58,1.7);g.restore();
-  g.fillStyle='#09090ce8';g.beginPath();g.moveTo(0,0);g.lineTo(1090,0);g.lineTo(780,1080);g.lineTo(0,1080);g.fill();
-  reveal('本地',100,365,176,WHITE,q/.18);reveal('视频流',90,640,225,P,(q-.1)/.18);
-  g.strokeStyle=P;g.lineWidth=6;g.beginPath();g.moveTo(120,750);g.lineTo(780,750);g.lineTo(750,720);g.moveTo(780,750);g.lineTo(750,780);g.stroke();
- }else if(t<5.6){
-  const q=t-3.6;g.save();g.translate(-130+Math.sin(q*4)*20,-80);g.rotate(-.055);stream(t,.72,2.15);g.restore();
-  const shade=g.createLinearGradient(0,0,1100,0);shade.addColorStop(0,'#09090cfa');shade.addColorStop(.75,'#09090cd0');shade.addColorStop(1,'#09090c00');g.fillStyle=shade;g.fillRect(0,0,1250,1080);
-  phone(1390,540,396+out(q/.4)*25,917,t);const beat=Math.min(4,Math.floor(q/.4)),word=['刷起来','再滑','再发现','喜欢','看整部'][beat];reveal(word,100,570,218,beat===3?P:WHITE,(q-beat*.4)/.085);
-  for(let i=0;i<3;i++){g.strokeStyle=i===0?P:'#ffffff35';g.lineWidth=9;g.beginPath();g.moveTo(190+i*160,720);g.lineTo(230+i*160,680);g.lineTo(270+i*160,720);g.stroke()}
-  text('上滑，再发现。',110,850,45,'#d9d9dd');
- }else if(t<7.6){
-  const q=t-5.6,p=out(q/.4);g.save();g.globalAlpha=1-p;stream(t,.4*(1-p),1);phone(1390,540,420,917,t);g.restore();
-  full(lerp(1180,120,p),lerp(120,292,p),lerp(420,1680,p),lerp(917,756,p),p);
-  reveal('喜欢，就看整部。',110,190,118,WHITE,(q-.08)/.2);
- }else if(t<8.4){
-  const q=t-7.6;base(WHITE);text('本地，',110,450,245,'#09090c');
-  g.save();g.translate(0,(1-out((q-.18)/.18))*200);text('也能刷。',680,800,228,P);g.restore();
-  g.fillStyle='#09090c';g.beginPath();g.moveTo(1450,120);g.lineTo(1800,120);g.lineTo(1800,450);g.lineTo(1745,450);g.lineTo(1745,215);g.lineTo(1475,485);g.lineTo(1435,445);g.lineTo(1705,175);g.lineTo(1450,175);g.closePath();g.fill();
- }else{
-  const q=t-8.4;g.fillStyle=P;g.save();g.translate(1740,530);g.rotate(.16);g.fillRect(-160,-700,600,1400);g.restore();
-  logo(110,120,72);text('LOCAL VIDEO FEED',210,173,48,WHITE);reveal('本地硬盘',100,470,166,WHITE,q/.18);reveal('秒变视频流。',100,695,166,P,(q-.12)/.18);
-  phone(1508,565,302,660,t);text('gitcrosstrack / local-video-feed',112,934,30,'#b0b0b8');
- }
- g.restore();
-};
-</script></html>
+(() => {
+  const W = 1920, H = 1080;
+  const film = document.getElementById('film');
+  const g = film.getContext('2d', { alpha: false });
+
+  // Brand Palette — Warm Obsidian & Champagne
+  const COL = {
+    void: '#070706',
+    canvas: '#0C0B0A',
+    surface: '#151412',
+    raised: '#1F1D1A',
+    ivory: '#F3EFE6',
+    secondary: '#A6A095',
+    tertiary: '#6B665D',
+    champagne: '#D6B57C',
+    champagneBright: '#F6E3BA',
+    champagneDeep: '#8F6D39',
+    crimson: '#D65A5A',
+    sage: '#68B68A'
+  };
+
+  const FONT_SANS = '"PingFang SC", "Hiragino Sans GB", "STHeiti", -apple-system, BlinkMacSystemFont, sans-serif';
+  const FONT_DISPLAY = '"Avenir Next", "SF Pro Display", "PingFang SC", -apple-system, sans-serif';
+  const FONT_MONO = '"SF Mono", "Menlo", "Monaco", monospace';
+
+  // Math & Easing Helpers
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fract = x => x - Math.floor(x);
+  const hash = n => fract(Math.sin(n * 127.1 + 311.7) * 43758.5453123);
+  const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const easeOutExpo = x => { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); };
+  const easeOutQuart = x => 1 - Math.pow(1 - clamp(x), 4);
+  const easeInOutCubic = x => {
+    x = clamp(x);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
+  const springOut = x => {
+    x = clamp(x);
+    if (x === 0 || x === 1) return x;
+    return 1 - Math.exp(-7.5 * x) * Math.cos(9.5 * x);
+  };
+
+  // ============================================================================
+  // 1. WebGL2 GPU Anamorphic Aurora & Volumetric Caustics Shader (Ported from AGSL)
+  // ============================================================================
+  const glCanvas = document.createElement('canvas');
+  glCanvas.width = W;
+  glCanvas.height = H;
+  const gl = glCanvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true })
+          || glCanvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
+
+  let glProg = null, glUniforms = {};
+  if (gl) {
+    const vsSrc = `
+      attribute vec2 aPos;
+      void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+    `;
+    const fsSrc = `
+      precision highp float;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform vec2 uFlare;
+      uniform float uPulse;
+      uniform float uWarmth;
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / uRes;
+        float aspect = uRes.x / uRes.y;
+        vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+        vec2 fc = (uFlare - 0.5) * vec2(aspect, 1.0);
+
+        float t = uTime * 0.55;
+        // Silk anamorphic caustics
+        float w1 = sin(p.x * 3.1 + t + sin(p.y * 2.7 - t * 0.8)) * 0.5 + 0.5;
+        float w2 = cos(p.y * 3.8 - t * 0.7 + cos(p.x * 2.3 + t * 0.6)) * 0.5 + 0.5;
+        float w3 = sin((p.x * 1.8 - p.y * 2.2) + t * 1.1) * 0.5 + 0.5;
+        float ribbon = pow(w1 * w2, 3.2) * (0.65 + 0.35 * w3);
+
+        // Razor-sharp horizontal cinema anamorphic lens flare
+        vec2 d = p - fc;
+        float streakCore = exp(-(d.x * d.x * 0.85 + d.y * d.y * 95.0));
+        float streakWide = exp(-(d.x * d.x * 0.28 + d.y * d.y * 420.0));
+        float halo = exp(-(d.x * d.x * 2.1 + d.y * d.y * 7.5));
+
+        // Subtle optical dispersion on horizontal wing
+        float blueWing = exp(-((d.x - 0.12) * (d.x - 0.12) * 0.45 + d.y * d.y * 340.0));
+
+        vec3 voidCol = vec3(0.027, 0.026, 0.023);
+        vec3 amberDeep = vec3(0.42, 0.27, 0.13);
+        vec3 champagne = vec3(0.84, 0.71, 0.486);
+        vec3 ivory = vec3(0.96, 0.94, 0.90);
+        vec3 cinemaBlue = vec3(0.32, 0.46, 0.68);
+
+        vec3 col = voidCol;
+        col += amberDeep * (ribbon * 0.30 + halo * 0.24) * uWarmth;
+        col += champagne * (streakCore * 0.38 + streakWide * 0.28 + halo * 0.14 * uPulse) * uWarmth;
+        col += cinemaBlue * (blueWing * 0.09 * uPulse);
+        col += ivory * (pow(streakCore, 2.4) * 0.24 * (0.7 + 0.5 * uPulse));
+
+        // Deep OLED vignette
+        float vig = smoothstep(1.32, 0.22, length(p * vec2(0.78, 1.08)));
+        col *= mix(0.42, 1.0, vig);
+
+        // 35mm Kodak optical micro-grain
+        float grain = hash21(gl_FragCoord.xy + fract(uTime * 37.0) * 100.0) - 0.5;
+        col += grain * 0.014;
+
+        gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    `;
+    const compile = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    glProg = gl.createProgram();
+    gl.attachShader(glProg, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(glProg, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(glProg);
+    gl.useProgram(glProg);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(glProg, 'aPos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    glUniforms = {
+      res: gl.getUniformLocation(glProg, 'uRes'),
+      time: gl.getUniformLocation(glProg, 'uTime'),
+      flare: gl.getUniformLocation(glProg, 'uFlare'),
+      pulse: gl.getUniformLocation(glProg, 'uPulse'),
+      warmth: gl.getUniformLocation(glProg, 'uWarmth')
+    };
+  }
+
+  function renderBackdrop(t, flareX, flareY, pulse, warmth = 1.0) {
+    if (gl && glProg) {
+      gl.viewport(0, 0, W, H);
+      gl.useProgram(glProg);
+      gl.uniform2f(glUniforms.res, W, H);
+      gl.uniform1f(glUniforms.time, t);
+      gl.uniform2f(glUniforms.flare, flareX, flareY);
+      gl.uniform1f(glUniforms.pulse, pulse);
+      gl.uniform1f(glUniforms.warmth, warmth);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      g.drawImage(glCanvas, 0, 0, W, H);
+    } else {
+      g.fillStyle = COL.void;
+      g.fillRect(0, 0, W, H);
+    }
+  }
+
+  // ============================================================================
+  // 2. Live Procedural Cinema Footage Canvases (100% Original Moving Films!)
+  // ============================================================================
+  const MOVIE_META = [
+    { title: 'Nordic Fjord · 4K HDR', tag: 'MKV · 24.8 GB', time: '00:14', fullDur: '02:08:40', curFull: '01:14:28' },
+    { title: 'Amber Metropolis', tag: 'MP4 · 16.2 GB', time: '00:18', fullDur: '01:54:12', curFull: '00:42:19' },
+    { title: 'Solaris Dune', tag: 'MKV · 31.5 GB', time: '00:12', fullDur: '02:26:05', curFull: '01:38:50' },
+    { title: 'Abyssal Biolume', tag: 'MOV · 12.9 GB', time: '00:15', fullDur: '01:18:30', curFull: '00:29:04' },
+    { title: 'Alpine Night Express', tag: 'MKV · 19.4 GB', time: '00:20', fullDur: '01:46:00', curFull: '00:55:11' },
+    { title: 'Orbital Horizon', tag: 'MP4 · 28.1 GB', time: '00:16', fullDur: '02:15:22', curFull: '01:05:44' }
+  ];
+
+  const movieCanvases = Array.from({ length: 6 }, () => {
+    const c = document.createElement('canvas');
+    c.width = 640;
+    c.height = 360;
+    return c;
+  });
+
+  function updateMovieScene(idx, t) {
+    const cv = movieCanvases[idx];
+    const q = cv.getContext('2d');
+    const mw = cv.width, mh = cv.height;
+    q.save();
+
+    if (idx === 0) {
+      // Scene 0: Moonlit Nordic Fjord & Aurora Silk
+      const sky = q.createLinearGradient(0, 0, 0, mh);
+      sky.addColorStop(0, '#09131f');
+      sky.addColorStop(0.52, '#17344a');
+      sky.addColorStop(0.82, '#2d5368');
+      sky.addColorStop(1, '#0c1824');
+      q.fillStyle = sky;
+      q.fillRect(0, 0, mw, mh);
+
+      // Subtle aurora wave
+      for (let i = 0; i < 3; i++) {
+        const ag = q.createLinearGradient(0, 30, mw, 150);
+        ag.addColorStop(0, 'rgba(104,182,138,0)');
+        ag.addColorStop(0.45, `rgba(116,208,176,${0.14 - i * 0.03})`);
+        ag.addColorStop(0.75, `rgba(214,181,124,${0.12 - i * 0.03})`);
+        ag.addColorStop(1, 'rgba(214,181,124,0)');
+        q.fillStyle = ag;
+        q.beginPath();
+        q.moveTo(0, 140);
+        for (let x = 0; x <= mw; x += 20) {
+          q.lineTo(x, 65 + i * 22 + Math.sin(x * 0.011 + t * 1.4 + i) * 24);
+        }
+        q.lineTo(mw, 190);
+        q.lineTo(0, 190);
+        q.fill();
+      }
+
+      // Stars
+      for (let s = 0; s < 38; s++) {
+        const sx = hash(s * 3.1) * mw;
+        const sy = hash(s * 7.7) * mh * 0.55;
+        const tw = 0.35 + 0.65 * Math.sin(t * 3.5 + s * 2.1) ** 2;
+        q.fillStyle = `rgba(243,239,230,${tw * 0.75})`;
+        q.fillRect(sx, sy, 1.8, 1.8);
+      }
+
+      // Luminous Warm Moon
+      const mx = 445 + Math.sin(t * 0.25) * 8, my = 96;
+      const mg = q.createRadialGradient(mx, my, 8, mx, my, 105);
+      mg.addColorStop(0, 'rgba(255,248,230,0.98)');
+      mg.addColorStop(0.2, 'rgba(214,181,124,0.45)');
+      mg.addColorStop(1, 'rgba(214,181,124,0)');
+      q.fillStyle = mg;
+      q.beginPath(); q.arc(mx, my, 105, 0, Math.PI * 2); q.fill();
+      q.fillStyle = '#FAF3E3';
+      q.beginPath(); q.arc(mx, my, 21, 0, Math.PI * 2); q.fill();
+
+      // Layered Fjord Ridges
+      const ridges = [
+        { y: 205, amp: 38, freq: 0.008, ph: 0.4, col: '#1a2f40' },
+        { y: 238, amp: 44, freq: 0.011, ph: 2.1, col: '#11212e' },
+        { y: 278, amp: 32, freq: 0.014, ph: 4.0, col: '#09131c' }
+      ];
+      ridges.forEach((r, ri) => {
+        q.fillStyle = r.col;
+        q.beginPath();
+        q.moveTo(0, mh);
+        for (let x = 0; x <= mw; x += 12) {
+          const px = x + t * (4 + ri * 3);
+          q.lineTo(x, r.y + Math.sin(px * r.freq + r.ph) * r.amp + Math.cos(px * r.freq * 2.1) * 12);
+        }
+        q.lineTo(mw, mh);
+        q.fill();
+      });
+
+      // Shimmering Moonlit Water Reflections
+      for (let k = 0; k < 18; k++) {
+        const wy = 258 + k * 5.5;
+        const spread = 16 + k * 4.5;
+        const wx = mx + Math.sin(t * 3.8 + k * 1.3) * (6 + k * 0.8);
+        q.fillStyle = `rgba(238,214,170,${0.42 - k * 0.018})`;
+        q.fillRect(wx - spread * 0.5, wy, spread, 2.1);
+      }
+    } else if (idx === 1) {
+      // Scene 1: Amber Golden-Hour Metropolis
+      const g1 = q.createLinearGradient(0, 0, 0, mh);
+      g1.addColorStop(0, '#160d0b');
+      g1.addColorStop(0.5, '#592e1c');
+      g1.addColorStop(0.78, '#c97b42');
+      g1.addColorStop(1, '#120c0a');
+      q.fillStyle = g1;
+      q.fillRect(0, 0, mw, mh);
+
+      const sun = q.createRadialGradient(320, 210, 10, 320, 210, 220);
+      sun.addColorStop(0, '#FFF1D0');
+      sun.addColorStop(0.3, 'rgba(235,156,82,0.55)');
+      sun.addColorStop(1, 'rgba(235,156,82,0)');
+      q.fillStyle = sun;
+      q.fillRect(0, 0, mw, mh);
+
+      for (let b = 0; b < 24; b++) {
+        const bx = ((b * 34 - t * 14) % (mw + 60) + (mw + 60)) % (mw + 60) - 30;
+        const bh = 70 + hash(b * 5.3) * 145;
+        q.fillStyle = b % 2 ? '#140e0d' : '#1d1412';
+        q.fillRect(bx, mh - bh - 38, 26, bh);
+        q.fillStyle = 'rgba(246,214,158,0.45)';
+        for (let wy = mh - bh - 28; wy < mh - 48; wy += 11) {
+          if (hash(b * 13 + wy) > 0.45) q.fillRect(bx + 5, wy, 5, 4);
+          if (hash(b * 19 + wy) > 0.5) q.fillRect(bx + 14, wy, 5, 4);
+        }
+      }
+      // Highway light streaks
+      for (let s = 0; s < 14; s++) {
+        const lx = ((s * 65 + t * (140 + (s % 3) * 40)) % (mw + 120)) - 60;
+        const ly = mh - 28 + (s % 3) * 7;
+        q.fillStyle = s % 2 ? '#F6E3BA' : '#E85D4A';
+        q.fillRect(lx, ly, 38, 3);
+      }
+    } else if (idx === 2) {
+      // Scene 2: Solaris Eclipse & Golden Dunes
+      const g2 = q.createLinearGradient(0, 0, 0, mh);
+      g2.addColorStop(0, '#090807');
+      g2.addColorStop(0.6, '#2b1f14');
+      g2.addColorStop(1, '#614224');
+      q.fillStyle = g2;
+      q.fillRect(0, 0, mw, mh);
+
+      // Eclipse corona
+      const ex = 320, ey = 128;
+      const cor = q.createRadialGradient(ex, ey, 36, ex, ey, 130);
+      cor.addColorStop(0, 'rgba(246,227,186,0.95)');
+      cor.addColorStop(0.22, 'rgba(214,181,124,0.42)');
+      cor.addColorStop(1, 'rgba(214,181,124,0)');
+      q.fillStyle = cor;
+      q.beginPath(); q.arc(ex, ey, 130, 0, Math.PI * 2); q.fill();
+      q.fillStyle = '#090807';
+      q.beginPath(); q.arc(ex, ey, 37, 0, Math.PI * 2); q.fill();
+
+      // Dunes
+      for (let d = 0; d < 3; d++) {
+        q.fillStyle = ['#8c6234', '#5c3e1f', '#291b0e'][d];
+        q.beginPath();
+        q.moveTo(0, mh);
+        for (let x = 0; x <= mw; x += 14) {
+          q.lineTo(x, 225 + d * 36 + Math.sin(x * 0.009 + d * 1.8 - t * 0.6) * 26);
+        }
+        q.lineTo(mw, mh);
+        q.fill();
+      }
+    } else if (idx === 3) {
+      // Scene 3: Abyssal Biolume Waves
+      const g3 = q.createLinearGradient(0, 0, mw, mh);
+      g3.addColorStop(0, '#04131a');
+      g3.addColorStop(0.55, '#0b3542');
+      g3.addColorStop(1, '#061821');
+      q.fillStyle = g3;
+      q.fillRect(0, 0, mw, mh);
+      for (let w = 0; w < 6; w++) {
+        q.strokeStyle = w % 2 ? 'rgba(104,214,202,0.45)' : 'rgba(214,181,124,0.35)';
+        q.lineWidth = 3;
+        q.beginPath();
+        for (let x = 0; x <= mw; x += 12) {
+          const y = 90 + w * 42 + Math.sin(x * 0.014 + t * 2.1 + w) * 32;
+          if (x === 0) q.moveTo(x, y); else q.lineTo(x, y);
+        }
+        q.stroke();
+      }
+      for (let p = 0; p < 28; p++) {
+        const px = ((hash(p * 4.1) * mw + t * 28) % mw);
+        const py = ((hash(p * 9.3) * mh - t * 18) % mh + mh) % mh;
+        q.fillStyle = p % 3 === 0 ? 'rgba(246,227,186,0.75)' : 'rgba(116,232,222,0.65)';
+        q.beginPath(); q.arc(px, py, 2.2 + (p % 3), 0, Math.PI * 2); q.fill();
+      }
+    } else if (idx === 4) {
+      // Scene 4: Alpine Twilight Peaks
+      const g4 = q.createLinearGradient(0, 0, 0, mh);
+      g4.addColorStop(0, '#101524');
+      g4.addColorStop(0.55, '#2b3959');
+      g4.addColorStop(1, '#121722');
+      q.fillStyle = g4;
+      q.fillRect(0, 0, mw, mh);
+      q.fillStyle = '#dce4f2';
+      q.beginPath();
+      q.moveTo(0, mh);
+      for (let x = 0; x <= mw; x += 24) {
+        const h1 = Math.abs(Math.sin((x + t * 22) * 0.007)) * 130;
+        q.lineTo(x, 255 - h1);
+      }
+      q.lineTo(mw, mh);
+      q.fill();
+      q.fillStyle = '#151c2b';
+      q.fillRect(0, 275, mw, mh - 275);
+      // Warm train light ribbon
+      q.fillStyle = '#F6E3BA';
+      const tx = ((t * 190) % (mw + 200)) - 100;
+      for (let k = 0; k < 8; k++) q.fillRect(tx + k * 20, 290, 13, 6);
+    } else {
+      // Scene 5: Orbital Sunrise Limb
+      q.fillStyle = '#050608';
+      q.fillRect(0, 0, mw, mh);
+      const limb = q.createRadialGradient(320, 560, 340, 320, 560, 445);
+      limb.addColorStop(0, '#07090d');
+      limb.addColorStop(0.76, '#0d1929');
+      limb.addColorStop(0.86, '#5ea2db');
+      limb.addColorStop(0.91, '#F6E3BA');
+      limb.addColorStop(1, 'rgba(214,181,124,0)');
+      q.fillStyle = limb;
+      q.fillRect(0, 0, mw, mh);
+      const flare = q.createRadialGradient(320 + Math.sin(t) * 30, 178, 4, 320 + Math.sin(t) * 30, 178, 120);
+      flare.addColorStop(0, '#FFFFFF');
+      flare.addColorStop(0.3, 'rgba(214,181,124,0.6)');
+      flare.addColorStop(1, 'rgba(214,181,124,0)');
+      q.fillStyle = flare;
+      q.fillRect(0, 0, mw, mh);
+    }
+
+    q.restore();
+  }
+
+  // ============================================================================
+  // 3. Reusable Luxury Cinema UI & Vector Drawing Primitives
+  // ============================================================================
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  function drawSpecularGlass(ctx, x, y, w, h, r, alpha = 0.82, rimStrength = 1.0) {
+    ctx.save();
+    roundRectPath(ctx, x, y, w, h, r);
+    const bg = ctx.createLinearGradient(x, y, x, y + h);
+    bg.addColorStop(0, `rgba(36, 33, 29, ${alpha})`);
+    bg.addColorStop(1, `rgba(18, 17, 15, ${alpha * 1.05})`);
+    ctx.fillStyle = bg;
+    ctx.fill();
+
+    const rim = ctx.createLinearGradient(x, y, x + w, y + h);
+    rim.addColorStop(0, `rgba(214, 181, 124, ${0.46 * rimStrength})`);
+    rim.addColorStop(0.35, `rgba(243, 239, 230, ${0.18 * rimStrength})`);
+    rim.addColorStop(0.7, `rgba(243, 239, 230, ${0.05 * rimStrength})`);
+    rim.addColorStop(1, `rgba(214, 181, 124, ${0.22 * rimStrength})`);
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = 1.35;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function champagneGradient(ctx, x0, y0, x1, y1) {
+    const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+    gr.addColorStop(0, '#FFF5DC');
+    gr.addColorStop(0.45, '#E2C48E');
+    gr.addColorStop(0.82, '#C8A365');
+    gr.addColorStop(1, '#F2DCAC');
+    return gr;
+  }
+
+    // Official Redesigned Brand Icon (ic_lvf.xml: Obsidian squircle + Champagne ring + Ivory Play + Gold dot)
+  function drawBrandEmblem(ctx, x, y, size, t = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    const r = size * 0.26;
+    ctx.shadowColor = 'rgba(0,0,0,0.65)';
+    ctx.shadowBlur = size * 0.35;
+    ctx.shadowOffsetY = size * 0.12;
+    drawSpecularGlass(ctx, 0, 0, size, size, r, 0.94, 1.35);
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+
+    const cx = size * 0.5, cy = size * 0.5;
+    // Inner aperture ring
+    ctx.strokeStyle = 'rgba(214, 181, 124, 0.48)';
+    ctx.lineWidth = Math.max(1.6, size * 0.026);
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * 0.29, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Optical rounded play mark
+    ctx.fillStyle = COL.ivory;
+    ctx.beginPath();
+    const ps = size * 0.135;
+    ctx.moveTo(cx - ps * 0.55, cy - ps * 0.85);
+    ctx.lineTo(cx + ps * 1.02, cy);
+    ctx.lineTo(cx - ps * 0.55, cy + ps * 0.85);
+    ctx.closePath();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = size * 0.045;
+    ctx.strokeStyle = COL.ivory;
+    ctx.stroke();
+    ctx.fill();
+
+    // Delicate champagne micro-accent dot
+    ctx.fillStyle = COL.champagne;
+    ctx.beginPath();
+    ctx.arc(size * 0.73, size * 0.27, Math.max(2.2, size * 0.034), 0, Math.PI * 2);
+    ctx.fill();
+
+    // Shimmer sweep across emblem
+    const sweepPos = fract(t * 0.38) * 2.2 - 0.6;
+    ctx.save();
+    roundRectPath(ctx, 0, 0, size, size, r);
+    ctx.clip();
+    const sg = ctx.createLinearGradient(size * (sweepPos - 0.35), 0, size * (sweepPos + 0.35), size);
+    sg.addColorStop(0, 'rgba(255,255,255,0)');
+    sg.addColorStop(0.5, 'rgba(246,227,186,0.28)');
+    sg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, size, size);
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  function drawMaskedHeadline(text, x, y, size, fill, progress, weight = 700, tracking = -1) {
+    const p = easeOutExpo(progress);
+    if (p <= 0.001) return;
+    g.save();
+    g.beginPath();
+    g.rect(x - 20, y - size * 1.18, 1750, size * 1.45);
+    g.clip();
+    g.globalAlpha *= clamp(progress * 2.2);
+    g.font = `${weight} ${size}px ${FONT_SANS}`;
+    if ('letterSpacing' in g) g.letterSpacing = `${tracking}px`;
+    g.fillStyle = fill;
+    g.fillText(text, x, y + (1 - p) * size * 0.92);
+    g.restore();
+  }
+
+  function drawPillBadge(x, y, label, accentText = null, alpha = 1) {
+    if (alpha <= 0.01) return;
+    g.save();
+    g.globalAlpha *= alpha;
+    g.font = `600 17px ${FONT_MONO}`;
+    const w1 = accentText ? g.measureText(accentText).width + 18 : 0;
+    g.font = `500 18px ${FONT_SANS}`;
+    const w2 = g.measureText(label).width;
+    const totalW = w1 + w2 + 38;
+    drawSpecularGlass(g, x, y, totalW, 40, 20, 0.78, 1.0);
+
+    let curX = x + 18;
+    if (accentText) {
+      g.fillStyle = COL.champagne;
+      g.beginPath();
+      g.arc(curX + 4, y + 20, 4, 0, Math.PI * 2);
+      g.fill();
+      curX += 14;
+      g.font = `600 15px ${FONT_MONO}`;
+      g.fillStyle = COL.champagneBright;
+      g.fillText(accentText, curX, y + 25.5);
+      curX += g.measureText(accentText).width + 12;
+      g.fillStyle = 'rgba(243,239,230,0.16)';
+      g.fillRect(curX - 6, y + 11, 1, 18);
+    }
+    g.font = `500 17px ${FONT_SANS}`;
+    g.fillStyle = COL.ivory;
+    g.fillText(label, curX, y + 26);
+    g.restore();
+    return totalW;
+  }
+
+  // ============================================================================
+  // 4. CNC Titanium Storage Drive Monolith (Act I & II)
+  // ============================================================================
+  function drawTitaniumDrive(cx, cy, scale, t, laserGlow = 0) {
+    g.save();
+    g.translate(cx, cy);
+    // Subtle 3D isometric float
+    const hoverY = Math.sin(t * 2.4) * 8;
+    g.translate(0, hoverY);
+    g.rotate(-0.11 + Math.sin(t * 1.5) * 0.012);
+    g.transform(1, -0.09, 0.16, 0.96, 0, 0);
+    g.scale(scale, scale);
+
+    // Ambient champagne floor shadow & halo
+    const halo = g.createRadialGradient(0, 20, 40, 0, 40, 390);
+    halo.addColorStop(0, `rgba(214,181,124,${0.22 + laserGlow * 0.25})`);
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = halo;
+    g.beginPath(); g.arc(0, 30, 390, 0, Math.PI * 2); g.fill();
+
+    // CNC Outer Chamfered Enclosure
+    g.shadowColor = 'rgba(0,0,0,0.85)';
+    g.shadowBlur = 75;
+    g.shadowOffsetY = 42;
+    roundRectPath(g, -255, -330, 510, 660, 38);
+    const bodyGrad = g.createLinearGradient(-260, -330, 260, 330);
+    bodyGrad.addColorStop(0, '#5a554c');
+    bodyGrad.addColorStop(0.14, '#1b1916');
+    bodyGrad.addColorStop(0.48, '#36322c');
+    bodyGrad.addColorStop(0.82, '#12110f');
+    bodyGrad.addColorStop(1, '#78684e');
+    g.fillStyle = bodyGrad;
+    g.fill();
+    g.shadowColor = 'transparent';
+
+    // Inner Obsidian Bay
+    roundRectPath(g, -241, -316, 482, 632, 30);
+    g.fillStyle = '#0B0A09';
+    g.fill();
+    g.strokeStyle = 'rgba(214,181,124,0.28)';
+    g.lineWidth = 1.5;
+    g.stroke();
+
+    // Precision Platter with Anisotropic Brushed Metallic Conic/Radial sheen
+    const px = -24, py = -48, pr = 198;
+    const plat = g.createRadialGradient(px, py, 18, px, py, pr);
+    plat.addColorStop(0, '#1e1c19');
+    plat.addColorStop(0.18, '#8a7e6b');
+    plat.addColorStop(0.22, '#171513');
+    plat.addColorStop(0.54, '#595247');
+    plat.addColorStop(0.76, '#211f1b');
+    plat.addColorStop(0.93, '#a89677');
+    plat.addColorStop(1, '#3b352c');
+    g.fillStyle = plat;
+    g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
+
+    // Golden data sector rings
+    for (let r = 56; r < 190; r += 11) {
+      g.strokeStyle = r % 22 === 0 ? `rgba(214,181,124,${0.22 + laserGlow * 0.35})` : 'rgba(255,255,255,0.05)';
+      g.lineWidth = 1.4;
+      g.beginPath();
+      g.arc(px, py, r, t * (3.5 + (r % 5)) , t * (3.5 + (r % 5)) + 4.2);
+      g.stroke();
+    }
+
+    // Spinning specular light cone
+    g.save();
+    g.translate(px, py);
+    g.rotate(t * 9.5);
+    for (let k = 0; k < 2; k++) {
+      g.rotate(Math.PI);
+      const cone = g.createLinearGradient(0, -pr, 0, pr);
+      cone.addColorStop(0, 'rgba(246,227,186,0)');
+      cone.addColorStop(0.5, 'rgba(246,227,186,0.22)');
+      cone.addColorStop(1, 'rgba(246,227,186,0)');
+      g.fillStyle = cone;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.arc(0, 0, pr - 3, -0.26, 0.26);
+      g.closePath();
+      g.fill();
+    }
+    g.restore();
+
+    // Spindle Hub
+    g.fillStyle = '#12110F';
+    g.beginPath(); g.arc(px, py, 38, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = COL.champagne;
+    g.lineWidth = 2;
+    g.stroke();
+
+    // Laser Read-Head Actuator Arm
+    const armAngle = -0.18 + Math.sin(t * 7.0) * 0.06;
+    g.save();
+    g.translate(156, 188);
+    g.rotate(armAngle);
+    g.strokeStyle = '#9c9282';
+    g.lineWidth = 13;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(-148, -210);
+    g.stroke();
+    g.strokeStyle = COL.champagneBright;
+    g.lineWidth = 3;
+    g.stroke();
+
+    // Glowing Laser Tip
+    const tipGlow = g.createRadialGradient(-148, -210, 2, -148, -210, 34 + laserGlow * 35);
+    tipGlow.addColorStop(0, '#FFF8E8');
+    tipGlow.addColorStop(0.35, COL.champagne);
+    tipGlow.addColorStop(1, 'rgba(214,181,124,0)');
+    g.fillStyle = tipGlow;
+    g.beginPath(); g.arc(-148, -210, 34 + laserGlow * 35, 0, Math.PI * 2); g.fill();
+    g.restore();
+
+    // Actuator Pivot
+    g.fillStyle = '#2d2a25';
+    g.beginPath(); g.arc(156, 188, 30, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = COL.champagne;
+    g.lineWidth = 2;
+    g.stroke();
+
+    // Bottom Architecture Spec Plate
+    drawSpecularGlass(g, -206, 224, 412, 62, 14, 0.9, 1.1);
+    g.fillStyle = COL.champagne;
+    g.beginPath(); g.arc(-180, 255, 5, 0, Math.PI * 2); g.fill();
+    g.font = `600 18px ${FONT_MONO}`;
+    g.fillStyle = COL.ivory;
+    g.fillText('LOCAL MEDIA VAULT · HTTP 206', -162, 261);
+
+    // Gold PCIe / SATA interface pins
+    g.fillStyle = COL.champagne;
+    for (let i = 0; i < 14; i++) {
+      g.fillRect(-100 + i * 15, 300, 8, 16);
+    }
+
+    g.restore();
+  }
+
+  // ============================================================================
+  // 5. Spatial Cinema Card & File Shard Primitives (Act I, II, III)
+  // ============================================================================
+  function drawFileShard(x, y, scale, id, alpha = 1, rot = 0) {
+    if (alpha <= 0.01) return;
+    g.save();
+    g.globalAlpha *= alpha;
+    g.translate(x, y);
+    g.rotate(rot);
+    g.scale(scale, scale);
+    drawSpecularGlass(g, -95, -56, 190, 112, 18, 0.88, 1.2);
+    const exts = ['MKV · 4K', 'MP4 · HEVC', 'MOV · HDR', 'MKV · RAW'];
+    const sizes = ['24.8 GB', '16.2 GB', '31.5 GB', '19.4 GB'];
+    g.font = `700 20px ${FONT_MONO}`;
+    g.fillStyle = COL.champagneBright;
+    g.fillText(exts[id % 4], -72, -10);
+    g.font = `500 15px ${FONT_MONO}`;
+    g.fillStyle = COL.secondary;
+    g.fillText(sizes[id % 4], -72, 20);
+    g.fillStyle = 'rgba(214,181,124,0.28)';
+    g.fillRect(-72, 34, 140, 3);
+    g.restore();
+  }
+
+  function drawCinemaCard(x, y, w, h, sceneIdx, t, angle = 0, alpha = 1, glow = 0.25) {
+    if (alpha <= 0.01) return;
+    const m = MOVIE_META[sceneIdx % 6];
+    const mc = movieCanvases[sceneIdx % 6];
+    g.save();
+    g.globalAlpha *= alpha;
+    g.translate(x, y);
+    g.rotate(angle);
+
+    if (glow > 0.02) {
+      g.shadowColor = `rgba(214, 181, 124, ${glow})`;
+      g.shadowBlur = 38;
+      g.shadowOffsetY = 16;
+    }
+    drawSpecularGlass(g, -w / 2, -h / 2, w, h, 26, 0.92, 1.15);
+    g.shadowColor = 'transparent';
+    g.shadowBlur = 0;
+    g.shadowOffsetY = 0;
+
+    // Clip inner poster/video
+    g.save();
+    roundRectPath(g, -w / 2 + 4, -h / 2 + 4, w - 8, h - 8, 22);
+    g.clip();
+
+    // Ambient blurred backdrop inside vertical card (matches real Android Live Video Ambilight!)
+    g.drawImage(mc, -w * 0.9, -h / 2, w * 1.8, h);
+    g.fillStyle = 'rgba(10, 9, 8, 0.62)';
+    g.fillRect(-w / 2, -h / 2, w, h);
+
+    // Crisp 16:9 floating center video frame inside card
+    const vw = w - 20;
+    const vh = vw * 9 / 16;
+    const vy = -vh * 0.62;
+    roundRectPath(g, -vw / 2, vy, vw, vh, 14);
+    g.save();
+    g.clip();
+    g.drawImage(mc, -vw / 2, vy, vw, vh);
+    g.restore();
+    g.strokeStyle = 'rgba(243,239,230,0.2)';
+    g.lineWidth = 1;
+    g.stroke();
+
+    // Bottom info & molten champagne progress bar
+    const grad = g.createLinearGradient(0, h * 0.08, 0, h / 2);
+    grad.addColorStop(0, 'rgba(7,7,6,0)');
+    grad.addColorStop(1, 'rgba(7,7,6,0.92)');
+    g.fillStyle = grad;
+    g.fillRect(-w / 2, h * 0.05, w, h * 0.45);
+
+    g.font = `600 ${Math.round(w * 0.068)}px ${FONT_DISPLAY}`;
+    g.fillStyle = COL.ivory;
+    g.fillText(m.title, -w * 0.41, h * 0.27);
+
+    g.font = `500 ${Math.round(w * 0.045)}px ${FONT_MONO}`;
+    g.fillStyle = COL.champagne;
+    g.fillText(m.tag, -w * 0.41, h * 0.34);
+
+    // Thin champagne laser progress bar
+    const barW = w * 0.82;
+    const prog = 0.28 + 0.45 * fract(t * 0.18 + sceneIdx * 0.23);
+    g.fillStyle = 'rgba(243,239,230,0.16)';
+    g.fillRect(-barW / 2, h * 0.41, barW, 3);
+    g.fillStyle = COL.champagne;
+    g.fillRect(-barW / 2, h * 0.41, barW * prog, 3);
+
+    g.restore();
+    g.restore();
+  }
+
+  // ============================================================================
+  // 6. Flagship Titanium Android Phone with v2 Warm Obsidian UI (Act III & V)
+  // ============================================================================
+  function drawFlagshipPhone(cx, cy, w, h, t, opts = {}) {
+    const {
+      tilt = -0.045,
+      swipeProgress = 0,
+      sceneA = 0,
+      sceneB = 1,
+      heartTime = -1,
+      speed2x = 0,
+      tapFullPulse = 0,
+      alpha = 1
+    } = opts;
+    if (alpha <= 0.01) return;
+
+    g.save();
+    g.globalAlpha *= alpha;
+    g.translate(cx, cy);
+    g.rotate(tilt);
+
+    // Live Video Ambilight Halo behind phone!
+    const amb = g.createRadialGradient(0, -30, w * 0.15, 0, -20, w * 1.18);
+    amb.addColorStop(0, 'rgba(125, 168, 196, 0.28)');
+    amb.addColorStop(0.45, 'rgba(214, 181, 124, 0.18)');
+    amb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    g.fillStyle = amb;
+    g.beginPath(); g.arc(0, -20, w * 1.18, 0, Math.PI * 2); g.fill();
+
+    // Titanium Outer Bezel
+    const r = w * 0.115;
+    g.shadowColor = 'rgba(0,0,0,0.85)';
+    g.shadowBlur = 70;
+    g.shadowOffsetY = 34;
+    roundRectPath(g, -w / 2, -h / 2, w, h, r);
+    const frameGrad = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+    frameGrad.addColorStop(0, '#786d5c');
+    frameGrad.addColorStop(0.25, '#2b2823');
+    frameGrad.addColorStop(0.55, '#4d473e');
+    frameGrad.addColorStop(0.85, '#1b1916');
+    frameGrad.addColorStop(1, '#9c8663');
+    g.fillStyle = frameGrad;
+    g.fill();
+    g.shadowColor = 'transparent';
+    g.shadowBlur = 0;
+    g.shadowOffsetY = 0;
+
+    // Inner OLED Screen
+    const pad = Math.max(6, w * 0.019);
+    const sw = w - pad * 2, sh = h - pad * 2, sr = r - pad * 0.7;
+    g.save();
+    roundRectPath(g, -sw / 2, -sh / 2, sw, sh, sr);
+    g.clip();
+
+    g.fillStyle = COL.void;
+    g.fillRect(-sw / 2, -sh / 2, sw, sh);
+
+    // Render Spatial Cinema Deck Pager (Page A sliding out with 3D perspective, Page B sliding in)
+    const renderFeedPage = (scIdx, offsetFrac) => {
+      const m = MOVIE_META[scIdx % 6];
+      const mc = movieCanvases[scIdx % 6];
+      const py = offsetFrac * sh;
+      const scaleCard = 1 - Math.abs(offsetFrac) * 0.09;
+      g.save();
+      g.translate(0, py);
+      g.scale(scaleCard, scaleCard);
+
+      if (Math.abs(offsetFrac) > 0.01) {
+        roundRectPath(g, -sw / 2 + 6, -sh / 2 + 6, sw - 12, sh - 12, 26);
+        g.clip();
+      }
+
+      // 1. Live Video Ambilight blurred backdrop inside feed page
+      g.save();
+      g.filter = 'blur(32px)';
+      g.globalAlpha *= 0.65;
+      g.drawImage(mc, -sw * 0.75, -sh * 0.36, sw * 1.5, sh * 0.68);
+      g.restore();
+
+      const vig = g.createLinearGradient(0, -sh / 2, 0, sh / 2);
+      vig.addColorStop(0, 'rgba(7,7,6,0.75)');
+      vig.addColorStop(0.3, 'rgba(7,7,6,0.12)');
+      vig.addColorStop(0.68, 'rgba(7,7,6,0.22)');
+      vig.addColorStop(1, 'rgba(7,7,6,0.92)');
+      g.fillStyle = vig;
+      g.fillRect(-sw / 2, -sh / 2, sw, sh);
+
+      // 2. Crisp Floating Widescreen Frame in Center
+      const vw = sw * 0.92;
+      const vh = vw * 9 / 16;
+      const vy = -vh * 0.62;
+      g.save();
+      g.shadowColor = 'rgba(0,0,0,0.65)';
+      g.shadowBlur = 24;
+      roundRectPath(g, -vw / 2, vy, vw, vh, 16);
+      g.clip();
+      g.drawImage(mc, -vw / 2, vy, vw, vh);
+      g.restore();
+      roundRectPath(g, -vw / 2, vy, vw, vh, 16);
+      g.strokeStyle = 'rgba(243,239,230,0.22)';
+      g.lineWidth = 1.1;
+      g.stroke();
+
+      // "全屏观看" floating glass pill below video
+      const fpW = sw * 0.30, fpH = sw * 0.082;
+      drawSpecularGlass(g, -fpW / 2, vy + vh + sw * 0.045, fpW, fpH, fpH / 2, 0.78, 0.95);
+      g.font = `500 ${Math.round(sw * 0.032)}px ${FONT_SANS}`;
+      g.fillStyle = COL.ivory;
+      g.textAlign = 'center';
+      g.fillText('⛶  全屏观看', 0, vy + vh + sw * 0.045 + fpH * 0.66);
+      g.textAlign = 'left';
+
+      // Right-hand Custom 1.55dp Geometric Action Column (Heart, Bookmark, More)
+      const rx = sw * 0.38;
+      const heartActive = heartTime >= 0 && scIdx === sceneB;
+      // Heart icon
+      g.save();
+      g.translate(rx, sh * 0.12);
+      const hs = heartActive ? 1 + 0.25 * Math.sin(clamp(heartTime / 0.25) * Math.PI) : 1;
+      g.scale(hs, hs);
+      g.fillStyle = heartActive ? COL.crimson : 'rgba(243,239,230,0.9)';
+      g.font = `${Math.round(sw * 0.062)}px ${FONT_SANS}`;
+      g.textAlign = 'center';
+      g.fillText('♥', 0, 0);
+      // Bookmark
+      g.fillStyle = COL.champagne;
+      g.strokeStyle = COL.ivory;
+      g.lineWidth = 1.8;
+      const bw = sw * 0.042, bh = sw * 0.054;
+      g.beginPath();
+      g.moveTo(-bw / 2, sh * 0.075);
+      g.lineTo(bw / 2, sh * 0.075);
+      g.lineTo(bw / 2, sh * 0.075 + bh);
+      g.lineTo(0, sh * 0.075 + bh * 0.74);
+      g.lineTo(-bw / 2, sh * 0.075 + bh);
+      g.closePath();
+      g.stroke();
+      // More dots
+      for (let d = -1; d <= 1; d++) {
+        g.fillStyle = COL.ivory;
+        g.beginPath();
+        g.arc(d * sw * 0.018, sh * 0.21, 2.2, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.restore();
+
+      // Bottom-left Metadata + "▶ 完整视频" Hero Glass Pill
+      const lx = -sw * 0.42;
+      g.font = `500 ${Math.round(sw * 0.031)}px ${FONT_MONO}`;
+      g.fillStyle = COL.champagne;
+      g.fillText(`${m.time} · ${m.tag}`, lx, sh * 0.205);
+
+      g.font = `600 ${Math.round(sw * 0.046)}px ${FONT_DISPLAY}`;
+      g.fillStyle = COL.ivory;
+      g.fillText(m.title, lx, sh * 0.255);
+
+      // "▶ 完整视频" Pill (pulses when tapped in Act IV transition!)
+      const btnW = sw * 0.34, btnH = sw * 0.088, btnY = sh * 0.282;
+      g.save();
+      if (tapFullPulse > 0) {
+        g.translate(lx + btnW / 2, btnY + btnH / 2);
+        const sc = 1 - 0.08 * Math.sin(tapFullPulse * Math.PI);
+        g.scale(sc, sc);
+        g.translate(-(lx + btnW / 2), -(btnY + btnH / 2));
+      }
+      drawSpecularGlass(g, lx, btnY, btnW, btnH, btnH / 2, 0.88, 1.3 + tapFullPulse);
+      g.fillStyle = COL.champagne;
+      g.font = `600 ${Math.round(sw * 0.033)}px ${FONT_SANS}`;
+      g.fillText('▶  完整视频', lx + sw * 0.045, btnY + btnH * 0.65);
+      g.restore();
+
+      // Molten Champagne Thin SeekBar
+      const sbY = sh * 0.392;
+      g.fillStyle = 'rgba(243,239,230,0.16)';
+      g.fillRect(lx, sbY, sw * 0.84, 2.5);
+      g.fillStyle = COL.champagne;
+      g.fillRect(lx, sbY, sw * 0.84 * (0.38 + 0.15 * Math.sin(t)), 2.5);
+
+      g.restore();
+    };
+
+    const sp = easeInOutCubic(swipeProgress);
+    if (sp < 0.999) renderFeedPage(sceneA, -sp);
+    if (sp > 0.001) renderFeedPage(sceneB, 1 - sp);
+
+    // Top Header Bar: Refresh · "发现" + PulsingStatusOrb
+    g.font = `600 ${Math.round(sw * 0.042)}px ${FONT_SANS}`;
+    g.fillStyle = COL.ivory;
+    g.textAlign = 'center';
+    g.fillText('发现', 0, -sh * 0.425);
+    g.fillStyle = COL.champagne;
+    roundRectPath(g, -sw * 0.035, -sh * 0.408, sw * 0.07, 2.6, 2);
+    g.fill();
+    g.textAlign = 'left';
+
+    // Breathing Sage Online Radar Orb (top-right)
+    const orbX = sw * 0.38, orbY = -sh * 0.435;
+    const pulseR = 6 + 6 * fract(t * 1.2);
+    g.strokeStyle = `rgba(104, 182, 138, ${1 - fract(t * 1.2)})`;
+    g.lineWidth = 1.5;
+    g.beginPath(); g.arc(orbX, orbY, pulseR, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = COL.sage;
+    g.beginPath(); g.arc(orbX, orbY, 4.2, 0, Math.PI * 2); g.fill();
+
+    // Dynamic Island 2.0× Liquid-Gold Soundwave Pill
+    if (speed2x > 0.01) {
+      const ds = springOut(speed2x);
+      const dw = sw * 0.36 * ds, dh = sw * 0.078;
+      const dy = -sh * 0.365;
+      g.save();
+      g.globalAlpha *= clamp(speed2x * 2);
+      drawSpecularGlass(g, -dw / 2, dy, dw, dh, dh / 2, 0.92, 1.4);
+      if (ds > 0.65) {
+        for (let b = 0; b < 4; b++) {
+          const bh = (0.3 + 0.7 * Math.abs(Math.sin(t * 14 + b * 1.1))) * (dh * 0.48);
+          g.fillStyle = COL.champagne;
+          roundRectPath(g, -dw * 0.34 + b * 6.5, dy + (dh - bh) / 2, 3.5, bh, 2);
+          g.fill();
+        }
+        g.font = `600 ${Math.round(sw * 0.031)}px ${FONT_MONO}`;
+        g.fillStyle = COL.champagneBright;
+        g.fillText('2.0× 倍速中', -dw * 0.06, dy + dh * 0.66);
+      }
+      g.restore();
+    }
+
+    // Double-Tap Particle Shockwave & Sparks!
+    if (heartTime >= 0 && heartTime < 0.85) {
+      const hp = heartTime / 0.85;
+      const hx = sw * 0.06, hy = -sh * 0.06;
+      g.save();
+      g.translate(hx, hy);
+      // Expanding optical shockwave ring
+      g.strokeStyle = `rgba(214, 181, 124, ${(1 - hp) * 0.85})`;
+      g.lineWidth = 3 * (1 - hp);
+      g.beginPath();
+      g.arc(0, 0, 18 + easeOutQuart(hp) * 92, 0, Math.PI * 2);
+      g.stroke();
+      // 14 physics sparks
+      for (let k = 0; k < 14; k++) {
+        const ang = (k / 14) * Math.PI * 2 + 0.2;
+        const dist = easeOutQuart(hp) * (48 + (k % 3) * 26);
+        const sx = Math.cos(ang) * dist;
+        const sy = Math.sin(ang) * dist + hp * hp * 24;
+        g.fillStyle = k % 2 === 0 ? COL.champagneBright : COL.crimson;
+        g.globalAlpha = (1 - hp) * 0.95;
+        g.beginPath();
+        g.arc(sx, sy, 3.2 * (1 - hp * 0.6), 0, Math.PI * 2);
+        g.fill();
+      }
+      // Floating crimson heart
+      const hScale = springOut(Math.min(1, heartTime / 0.28)) * (1 - Math.max(0, (hp - 0.65) / 0.35));
+      g.globalAlpha = clamp(1 - (hp - 0.6) * 2.5);
+      g.translate(0, -hp * 36);
+      g.rotate(-0.14);
+      g.scale(hScale, hScale);
+      g.font = `${Math.round(sw * 0.13)}px ${FONT_SANS}`;
+      g.fillStyle = COL.crimson;
+      g.textAlign = 'center';
+      g.fillText('♥', 0, 12);
+      g.restore();
+    }
+
+    // VisionOS Floating Smoked Liquid-Glass Capsule Dock ("发现 · 收藏 · 足迹 · 片库")
+    const dockW = sw * 0.86, dockH = sw * 0.135, dockY = sh * 0.415;
+    drawSpecularGlass(g, -dockW / 2, dockY, dockW, dockH, dockH / 2, 0.88, 1.2);
+    // Selected capsule glow on "发现"
+    const tabW = dockW / 4;
+    drawSpecularGlass(g, -dockW / 2 + 5, dockY + 5, tabW - 10, dockH - 10, (dockH - 10) / 2, 0.65, 0.9);
+    g.fillStyle = COL.champagne;
+    roundRectPath(g, -dockW / 2 + tabW * 0.34, dockY + dockH - 7, tabW * 0.32, 2.5, 2);
+    g.fill();
+
+    const tabs = ['发现', '收藏', '足迹', '片库'];
+    g.textAlign = 'center';
+    g.font = `600 ${Math.round(sw * 0.029)}px ${FONT_SANS}`;
+    tabs.forEach((tName, ti) => {
+      g.fillStyle = ti === 0 ? COL.champagneBright : COL.secondary;
+      g.fillText(tName, -dockW / 2 + tabW * (ti + 0.5), dockY + dockH * 0.64);
+    });
+    g.textAlign = 'left';
+
+    g.restore(); // End screen clip
+
+    // Specular Outer Rim Highlight
+    roundRectPath(g, -w / 2, -h / 2, w, h, r);
+    g.strokeStyle = 'rgba(246,227,186,0.28)';
+    g.lineWidth = 1.4;
+    g.stroke();
+
+    g.restore();
+  }
+
+  // ============================================================================
+  // 7. Floating Widescreen Cinema Player + Live Ambilight + Leica 35mm Vernier
+  // ============================================================================
+  function drawWidescreenCinema(cx, cy, w, h, t, vernierProgress = 0, alpha = 1, sceneIdx = 0) {
+    if (alpha <= 0.01) return;
+    const mc = movieCanvases[sceneIdx % 6];
+    const meta = MOVIE_META[sceneIdx % 6];
+
+    g.save();
+    g.globalAlpha *= alpha;
+    g.translate(cx, cy);
+
+    // 1. Massive Live Video Ambilight Aura illuminating the room!
+    g.save();
+    g.filter = 'blur(68px)';
+    g.globalAlpha *= 0.78;
+    g.drawImage(mc, -w * 0.58, -h * 0.62, w * 1.16, h * 1.24);
+    g.restore();
+
+    // 2. Widescreen Bezel & Shadow
+    const r = 28;
+    g.shadowColor = 'rgba(0,0,0,0.88)';
+    g.shadowBlur = 85;
+    g.shadowOffsetY = 38;
+    drawSpecularGlass(g, -w / 2, -h / 2, w, h, r, 0.95, 1.35);
+    g.shadowColor = 'transparent';
+    g.shadowBlur = 0;
+    g.shadowOffsetY = 0;
+
+    g.save();
+    roundRectPath(g, -w / 2 + 5, -h / 2 + 5, w - 10, h - 10, r - 4);
+    g.clip();
+
+    // Crisp Cinema Footage
+    g.drawImage(mc, -w / 2 + 5, -h / 2 + 5, w - 10, h - 10);
+
+    // Top & Bottom Cinema Scrims
+    const topScrim = g.createLinearGradient(0, -h / 2, 0, -h / 2 + 120);
+    topScrim.addColorStop(0, 'rgba(7,7,6,0.82)');
+    topScrim.addColorStop(1, 'rgba(7,7,6,0)');
+    g.fillStyle = topScrim;
+    g.fillRect(-w / 2, -h / 2, w, 120);
+
+    const botScrim = g.createLinearGradient(0, h / 2 - 220, 0, h / 2);
+    botScrim.addColorStop(0, 'rgba(7,7,6,0)');
+    botScrim.addColorStop(0.55, 'rgba(7,7,6,0.72)');
+    botScrim.addColorStop(1, 'rgba(7,7,6,0.94)');
+    g.fillStyle = botScrim;
+    g.fillRect(-w / 2, h / 2 - 220, w, 220);
+
+    // Top Bar: Back arrow, Movie Title, Ambilight Active Badge
+    g.font = `600 ${Math.round(w * 0.019)}px ${FONT_DISPLAY}`;
+    g.fillStyle = COL.ivory;
+    g.fillText(`←   ${meta.title}`, -w / 2 + 42, -h / 2 + 52);
+
+    const badgeW = 228, badgeH = 34;
+    drawSpecularGlass(g, w / 2 - badgeW - 38, -h / 2 + 26, badgeW, badgeH, 17, 0.78, 1.1);
+    g.fillStyle = COL.champagne;
+    g.beginPath(); g.arc(w / 2 - badgeW - 18, -h / 2 + 43, 4.5, 0, Math.PI * 2); g.fill();
+    g.font = `600 13px ${FONT_MONO}`;
+    g.fillStyle = COL.champagneBright;
+    g.fillText('AMBILIGHT · DIRECT PLAY', w / 2 - badgeW - 4, -h / 2 + 48);
+
+    // Leica 35mm Vernier Scale Ruler (徕卡 35mm 胶片游标刻度尺)
+    if (vernierProgress > 0.01) {
+      const vp = clamp(vernierProgress);
+      const rulerW = Math.min(560, w * 0.48);
+      const rulerH = 76;
+      const ry = h / 2 - 178;
+      g.save();
+      g.globalAlpha *= smooth(vp * 2.2);
+      drawSpecularGlass(g, -rulerW / 2, ry, rulerW, rulerH, 20, 0.88, 1.3);
+
+      // Timecode + Delta Pill
+      const secOffset = Math.round(lerp(0, 18, easeInOutCubic(vp)));
+      g.font = `600 16px ${FONT_MONO}`;
+      g.fillStyle = COL.ivory;
+      g.textAlign = 'center';
+      g.fillText(`01:14:${String(10 + secOffset).padStart(2, '0')}  /  ${meta.fullDur}`, -36, ry + 28);
+
+      drawSpecularGlass(g, 118, ry + 10, 78, 24, 12, 0.85, 1.2);
+      g.fillStyle = COL.champagneBright;
+      g.font = `700 13px ${FONT_MONO}`;
+      g.fillText(`+00:${String(secOffset).padStart(2, '0')}`, 157, ry + 26.5);
+
+      // Scrolling 35mm Vernier Ticks
+      g.save();
+      roundRectPath(g, -rulerW / 2 + 18, ry + 38, rulerW - 36, 32, 8);
+      g.clip();
+      const scrollPx = easeInOutCubic(vp) * 220;
+      for (let k = -28; k <= 28; k++) {
+        const tx = k * 14 - (scrollPx % 14);
+        const major = ((k + Math.floor(scrollPx / 14)) % 5 === 0);
+        const distFade = 1 - Math.min(1, Math.abs(tx) / (rulerW * 0.46));
+        g.strokeStyle = major
+          ? `rgba(246,227,186,${0.78 * distFade})`
+          : `rgba(243,239,230,${0.32 * distFade})`;
+        g.lineWidth = major ? 2 : 1.2;
+        const th = major ? 18 : 10;
+        g.beginPath();
+        g.moveTo(tx, ry + 66);
+        g.lineTo(tx, ry + 66 - th);
+        g.stroke();
+      }
+      g.restore();
+
+      // Golden Center Vernier Needle
+      g.strokeStyle = COL.champagneBright;
+      g.lineWidth = 2.6;
+      g.beginPath();
+      g.moveTo(0, ry + 38);
+      g.lineTo(0, ry + 70);
+      g.stroke();
+      g.textAlign = 'left';
+      g.restore();
+    }
+
+    // Molten Champagne Laser SeekBar
+    const barX = -w / 2 + 44, barW = w - 88, barY = h / 2 - 74;
+    const seekFrac = 0.56 + 0.08 * easeInOutCubic(vernierProgress);
+    g.fillStyle = 'rgba(243,239,230,0.18)';
+    roundRectPath(g, barX, barY, barW, 5, 3);
+    g.fill();
+
+    // Glowing molten gold beam
+    g.save();
+    g.shadowColor = COL.champagne;
+    g.shadowBlur = 16;
+    g.shadowOffsetX = 0;
+    g.shadowOffsetY = 0;
+    const beam = champagneGradient(g, barX, barY, barX + barW * seekFrac, barY);
+    g.fillStyle = beam;
+    roundRectPath(g, barX, barY, barW * seekFrac, 5, 3);
+    g.fill();
+
+    // Optical Ring Thumb
+    const thumbX = barX + barW * seekFrac;
+    g.fillStyle = COL.void;
+    g.beginPath(); g.arc(thumbX, barY + 2.5, 9, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = COL.champagneBright;
+    g.lineWidth = 3.2;
+    g.stroke();
+    g.restore();
+
+    // Bottom Transport Controls
+    const ctrlY = h / 2 - 30;
+    g.font = `600 18px ${FONT_SANS}`;
+    g.fillStyle = COL.ivory;
+    g.fillText('❚❚     ↺ 10     ↻ 10', barX, ctrlY);
+
+    g.font = `600 15px ${FONT_MONO}`;
+    g.fillStyle = COL.champagneBright;
+    g.textAlign = 'right';
+    g.fillText('1.0×     字幕 CC     画中画     ⛶', barX + barW, ctrlY);
+    g.textAlign = 'left';
+
+    g.restore();
+    g.restore();
+  }
+
+  // ============================================================================
+  // 8. Master 8.00-Second Timeline Renderer (60fps, Deterministic)
+  // ============================================================================
+  window.videoReady = document.fonts ? document.fonts.ready : Promise.resolve();
+
+  window.renderFrame = ({ frame, fps, width, height }) => {
+    const t = frame / fps;
+    if (film.width !== width) film.width = width;
+    if (film.height !== height) film.height = height;
+
+    // Update all 6 live procedural movies for this exact timestamp!
+    for (let i = 0; i < 6; i++) updateMovieScene(i, t);
+
+    // Beat pulse @ 150 BPM (0.40s per beat)
+    const beatPhase = fract(t / 0.40);
+    const beatPulse = Math.exp(-beatPhase * 5.5);
+
+    // Subtle impact camera shake on major transitions (1.60s, 5.00s, 6.60s)
+    let shakeX = 0, shakeY = 0;
+    for (const kt of [1.60, 5.00, 6.60]) {
+      if (t >= kt && t < kt + 0.35) {
+        const dt = t - kt;
+        const amp = Math.exp(-dt * 18) * 7.5;
+        shakeX += Math.sin(dt * 95) * amp;
+        shakeY += Math.cos(dt * 78) * amp * 0.55;
+      }
+    }
+
+    g.save();
+    g.scale(width / W, height / H);
+
+    // Dynamic WebGL Flare Trajectory across 8s
+    let flareX = 0.52, flareY = 0.28, warmth = 1.0;
+    if (t < 1.6) {
+      flareX = lerp(0.18, 0.68, easeOutQuart(t / 1.6));
+      flareY = 0.34;
+      warmth = lerp(0.55, 1.1, easeOutQuart(t / 0.8));
+    } else if (t < 3.2) {
+      flareX = lerp(0.72, 0.42, (t - 1.6) / 1.6);
+      flareY = 0.42;
+      warmth = 1.25;
+    } else if (t < 5.0) {
+      flareX = 0.68 + Math.sin(t * 1.5) * 0.06;
+      flareY = 0.36;
+      warmth = 1.05;
+    } else if (t < 6.6) {
+      flareX = 0.50;
+      flareY = 0.48;
+      warmth = 1.15;
+    } else {
+      flareX = lerp(0.28, 0.58, smooth((t - 6.6) / 1.4));
+      flareY = 0.30;
+      warmth = 1.2;
+    }
+
+    renderBackdrop(t, flareX, flareY, beatPulse, warmth);
+    g.translate(shakeX, shakeY);
+
+    // Subtle 3D Volumetric Champagne Dust Motes across all acts
+    g.save();
+    for (let m = 0; m < 26; m++) {
+      const depth = 0.35 + hash(m * 11.3) * 0.85;
+      const mx = ((hash(m * 3.7) * W + t * 28 * depth) % (W + 80)) - 40;
+      const my = ((hash(m * 7.9) * H - t * 19 * depth) % (H + 80) + (H + 80)) % (H + 80) - 40;
+      const tw = 0.25 + 0.75 * Math.sin(t * 2.6 + m * 1.7) ** 2;
+      g.fillStyle = m % 3 === 0
+        ? `rgba(246, 227, 186, ${0.24 * tw * depth})`
+        : `rgba(214, 181, 124, ${0.16 * tw * depth})`;
+      g.beginPath();
+      g.arc(mx, my, 1.2 + depth * 2.1, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.restore();
+
+    // ==========================================================================
+    // ACT I (0.00s – 1.60s): 本地硬盘 · 原文件零拷贝直传
+    // ==========================================================================
+    if (t < 1.60) {
+      const p = t / 1.60;
+      const laserCharge = smooth((t - 1.15) / 0.42);
+
+      // Subtle architectural grid lines
+      g.strokeStyle = 'rgba(214,181,124,0.05)';
+      g.lineWidth = 1;
+      for (let gx = 120; gx < W; gx += 240) {
+        g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, H); g.stroke();
+      }
+
+      // CNC Titanium Drive on Right Stage
+      const driveScale = lerp(0.84, 0.98, easeOutQuart(p)) + laserCharge * 0.05;
+      drawTitaniumDrive(1365, 540, driveScale, t, laserCharge);
+
+      // Floating File Shards + Fiber-Optic Golden Bezier Data Streams
+      const shardCoords = [
+        [1025, 248, -0.07],
+        [1680, 282, 0.08],
+        [1015, 772, 0.06],
+        [1690, 788, -0.07]
+      ];
+      shardCoords.forEach(([sx, sy, rot], idx) => {
+        const sp = easeOutExpo((t - 0.22 - idx * 0.12) / 0.45);
+        if (sp > 0) {
+          const curX = lerp(1340, sx, sp);
+          const curY = lerp(500, sy + Math.sin(t * 3 + idx) * 8, sp);
+          // Fiber-optic curve from platter spindle to file shard
+          g.save();
+          g.strokeStyle = `rgba(214, 181, 124, ${0.32 * sp})`;
+          g.lineWidth = 1.6;
+          g.setLineDash([6, 6]);
+          g.lineDashOffset = -t * 90;
+          g.beginPath();
+          g.moveTo(1340, 495);
+          g.quadraticCurveTo(lerp(1340, curX, 0.5), curY, curX, curY);
+          g.stroke();
+          g.restore();
+
+          drawFileShard(curX, curY, 0.92 * sp, idx, sp, rot);
+        }
+      });
+
+      // Left Editorial Typography
+      drawPillBadge(116, 224, 'ZERO-COPY STREAM ENGINE', '01', easeOutExpo((t - 0.06) / 0.36));
+      drawMaskedHeadline('本地硬盘', 112, 452, 178, COL.ivory, (t - 0.08) / 0.46, 700, -4);
+
+      const subAlpha = easeOutExpo((t - 0.26) / 0.42);
+      g.save();
+      g.globalAlpha = subAlpha;
+      g.font = `500 34px ${FONT_SANS}`;
+      g.fillStyle = COL.champagneBright;
+      g.fillText('HDD · USB 外接盘 · 已挂载 NAS', 118, 544);
+
+      g.font = `400 24px ${FONT_SANS}`;
+      g.fillStyle = COL.secondary;
+      g.fillText('Go 服务端 HTTP Range 原文件字节直传 · 不切割 · 不转码', 118, 598);
+
+      // Smoked Liquid-Glass Architectural Spec Dock (guarantees crisp contrast over flare)
+      const dockA = easeOutExpo((t - 0.38) / 0.42);
+      g.globalAlpha = dockA;
+      drawSpecularGlass(g, 114, 652, 748, 108, 20, 0.86, 1.15);
+
+      const specs = [
+        ['1 GB RAM', '海纳思玩客云实测流畅'],
+        ['HTTP 206', '毫秒级随机拖拽寻址'],
+        ['ARM / X86', '单二进制零运行时依赖']
+      ];
+      specs.forEach(([k, v], si) => {
+        const sx = 142 + si * 244;
+        if (si > 0) {
+          g.fillStyle = 'rgba(243,239,230,0.12)';
+          g.fillRect(sx - 20, 674, 1, 64);
+        }
+        g.font = `700 22px ${FONT_MONO}`;
+        g.fillStyle = COL.champagneBright;
+        g.fillText(k, sx, 698);
+        g.font = `400 17px ${FONT_SANS}`;
+        g.fillStyle = COL.ivory;
+        g.globalAlpha = dockA * 0.82;
+        g.fillText(v, sx, 730);
+        g.globalAlpha = dockA;
+      });
+      g.restore();
+
+      // Optical Prism Flash right before 1.60s cut
+      if (t > 1.44) {
+        const fp = (t - 1.44) / 0.16;
+        const flash = g.createRadialGradient(1365, 500, 10, 1365, 500, 1400 * fp);
+        flash.addColorStop(0, `rgba(255,248,230,${fp * 0.72})`);
+        flash.addColorStop(0.4, `rgba(214,181,124,${fp * 0.35})`);
+        flash.addColorStop(1, 'rgba(214,181,124,0)');
+        g.fillStyle = flash;
+        g.fillRect(0, 0, W, H);
+      }
+    }
+
+    // ==========================================================================
+    // ACT II (1.60s – 3.20s): 秒变视频流 · 文件穿过金光裂隙化为 3D 卡片矩阵
+    // ==========================================================================
+    else if (t < 3.20) {
+      const q = t - 1.60;
+
+      // 5 Tilted 3D Spatial Columns Flowing in Counter-Motion on Right/Full Stage
+      g.save();
+      g.translate(1140, 540);
+      g.rotate(-0.14);
+      for (let col = -2; col <= 2; col++) {
+        const cw = col === 0 ? 290 : 246;
+        const ch = cw * 1.56;
+        const dir = col % 2 === 0 ? -1 : 1;
+        const speed = col === 0 ? 390 : 290;
+        const colX = col * 295;
+        for (let row = -2; row <= 2; row++) {
+          const rawY = row * (ch + 34) + dir * (q * speed) + col * 85;
+          const wrappedY = ((((rawY + 1100) % 2200) + 2200) % 2200) - 1100;
+          const morphProgress = clamp((q - 0.08 - (col + 2) * 0.06) / 0.38);
+          const cardAlpha = (col === 0 ? 0.96 : 0.62) * easeOutQuart(q / 0.35);
+          if (morphProgress < 0.45) {
+            drawFileShard(colX, wrappedY, 1.05, Math.abs(col * 3 + row), cardAlpha, 0.08);
+          } else {
+            drawCinemaCard(
+              colX,
+              wrappedY,
+              cw * lerp(0.75, 1, morphProgress),
+              ch * lerp(0.75, 1, morphProgress),
+              Math.abs(col * 2 + row) % 6,
+              t,
+              0,
+              cardAlpha,
+              col === 0 ? 0.35 : 0.1
+            );
+          }
+        }
+      }
+      g.restore();
+
+      // Glowing Vertical Champagne Laser Prism Slit (fades smoothly after morph)
+      if (q < 0.75) {
+        const slitA = 1 - q / 0.75;
+        const sx = lerp(420, 1680, easeOutQuart(q / 0.75));
+        const sg = g.createLinearGradient(sx - 120, 0, sx + 120, 0);
+        sg.addColorStop(0, 'rgba(214,181,124,0)');
+        sg.addColorStop(0.5, `rgba(255,246,224,${slitA * 0.68})`);
+        sg.addColorStop(1, 'rgba(214,181,124,0)');
+        g.fillStyle = sg;
+        g.fillRect(sx - 120, 0, 240, H);
+      }
+
+      // Left Obsidian Gradient Scrim for High-Contrast Luxury Typography
+      const scrim = g.createLinearGradient(0, 0, 1080, 0);
+      scrim.addColorStop(0, 'rgba(7,7,6,0.96)');
+      scrim.addColorStop(0.68, 'rgba(7,7,6,0.84)');
+      scrim.addColorStop(1, 'rgba(7,7,6,0)');
+      g.fillStyle = scrim;
+      g.fillRect(0, 0, 1120, H);
+
+      drawPillBadge(116, 250, 'VIRTUAL CLIP INDEXING', '02', easeOutExpo(q / 0.3));
+      drawMaskedHeadline('秒变', 112, 465, 164, COL.ivory, q / 0.38, 700, -3);
+      drawMaskedHeadline(
+        '本地视频流。',
+        112,
+        652,
+        156,
+        champagneGradient(g, 112, 510, 960, 660),
+        (q - 0.10) / 0.42,
+        700,
+        -3
+      );
+
+      g.save();
+      g.globalAlpha = easeOutExpo((q - 0.24) / 0.4);
+      g.font = `400 26px ${FONT_SANS}`;
+      g.fillStyle = COL.secondary;
+      g.fillText('从长影片自动编排虚拟高光片段，告别层层翻找文件夹', 118, 738);
+      g.restore();
+    }
+
+    // ==========================================================================
+    // ACT III (3.20s – 5.00s): 3D 空间翻页 · 双击心动 · 长按 2.0× 灵动岛
+    // ==========================================================================
+    else if (t < 5.00) {
+      const q = t - 3.20;
+
+      // Deep Parallax Background Card Stream (subtle, dark-veiled)
+      g.save();
+      g.globalAlpha = 0.22;
+      g.translate(1320, 540);
+      g.rotate(-0.08);
+      for (let lane = -1; lane <= 1; lane++) {
+        for (let r = -1; r <= 1; r++) {
+          const cy = r * 540 - ((q * 210 + lane * 140) % 540);
+          drawCinemaCard(lane * 340, cy, 240, 380, Math.abs(lane + r + 2) % 6, t, 0, 1, 0);
+        }
+      }
+      g.restore();
+
+      const scrim = g.createLinearGradient(0, 0, 1180, 0);
+      scrim.addColorStop(0, 'rgba(7,7,6,0.96)');
+      scrim.addColorStop(0.75, 'rgba(7,7,6,0.78)');
+      scrim.addColorStop(1, 'rgba(7,7,6,0)');
+      g.fillStyle = scrim;
+      g.fillRect(0, 0, 1220, H);
+
+      // Compute two crisp 3D swipe transitions inside the phone:
+      // Swipe 1: 3.55s -> 3.88s (Scene 1 -> Scene 2)
+      // Swipe 2: 4.05s -> 4.38s (Scene 2 -> Scene 0)
+      let sceneA = 1, sceneB = 2, swipeProg = 0;
+      if (t < 3.95) {
+        sceneA = 1; sceneB = 2;
+        swipeProg = clamp((t - 3.55) / 0.34);
+      } else {
+        sceneA = 2; sceneB = 0;
+        swipeProg = clamp((t - 4.02) / 0.34);
+      }
+
+      const heartTime = t >= 4.42 ? (t - 4.42) : -1;
+      const speed2x = t >= 4.25 ? clamp((t - 4.25) / 0.28) : 0;
+
+      const phoneScale = easeOutExpo(q / 0.45);
+      drawFlagshipPhone(
+        1395,
+        540,
+        lerp(390, 426, phoneScale),
+        lerp(835, 912, phoneScale),
+        t,
+        {
+          tilt: -0.04 + Math.sin(q * 2.2) * 0.012,
+          swipeProgress: swipeProg,
+          sceneA,
+          sceneB,
+          heartTime,
+          speed2x
+        }
+      );
+
+      // Left Kinetic Feature Choreography
+      drawPillBadge(116, 212, 'SPATIAL CINEMA DECK · 120FPS AGSL', '03', easeOutExpo(q / 0.3));
+      drawMaskedHeadline('随手刷，', 112, 398, 138, COL.ivory, q / 0.36, 700, -2);
+      drawMaskedHeadline(
+        '帧帧流光溢彩。',
+        112,
+        552,
+        132,
+        champagneGradient(g, 112, 430, 980, 565),
+        (q - 0.12) / 0.4,
+        700,
+        -2
+      );
+
+      // 3 Interactive Callout Cards lighting up on beat!
+      const features = [
+        { at: 0.20, tag: 'SPATIAL 3D', title: '空间透视翻页 & 实时环境光晕染' },
+        { at: 0.68, tag: 'DYNAMIC HUD', title: '长按 2.0× 倍速灵动声波胶囊' },
+        { at: 1.18, tag: 'PARTICLE FX', title: '指尖双击冲击波粒子心动收藏' }
+      ];
+      features.forEach((f, fi) => {
+        const fp = easeOutExpo((q - f.at) / 0.35);
+        if (fp <= 0.01) return;
+        const fy = 632 + fi * 74 + (1 - fp) * 24;
+        const active = (fi === 2 && t >= 4.40) || (fi === 1 && t >= 4.00 && t < 4.40) || (fi === 0 && t < 4.00);
+        g.save();
+        g.globalAlpha = fp;
+        drawSpecularGlass(g, 116, fy, 690, 58, 16, active ? 0.92 : 0.68, active ? 1.45 : 0.75);
+        g.font = `700 14px ${FONT_MONO}`;
+        g.fillStyle = active ? COL.champagneBright : COL.champagne;
+        g.fillText(f.tag, 140, fy + 34);
+        g.fillStyle = 'rgba(243,239,230,0.16)';
+        g.fillRect(268, fy + 16, 1, 26);
+        g.font = `500 21px ${FONT_SANS}`;
+        g.fillStyle = COL.ivory;
+        g.fillText(f.title, 290, fy + 36);
+        g.restore();
+      });
+    }
+
+    // ==========================================================================
+    // ACT IV (5.00s – 6.60s): 一键「完整视频」无缝展开宽银幕 + 徕卡 35mm 游标刻度尺
+    // ==========================================================================
+    else if (t < 6.60) {
+      const q = t - 5.00;
+      const expand = easeOutExpo(q / 0.52);
+
+      // Morph from vertical phone on right -> massive centered 16:9 Floating Ambilight Cinema!
+      if (expand < 0.85) {
+        drawFlagshipPhone(
+          lerp(1395, 960, expand),
+          540,
+          426 * (1 - expand * 0.4),
+          912 * (1 - expand * 0.4),
+          t,
+          {
+            tilt: lerp(-0.04, 0, expand),
+            sceneA: 0,
+            sceneB: 0,
+            swipeProgress: 1,
+            tapFullPulse: clamp(q / 0.25),
+            alpha: 1 - expand
+          }
+        );
+      }
+
+      const cw = lerp(560, 1460, expand);
+      const ch = cw * 9 / 16 * 0.88; // Sleek 2.05:1 cinema frame
+      const cy = lerp(540, 592, expand);
+      const vernierProg = clamp((q - 0.34) / 1.05);
+
+      drawWidescreenCinema(960, cy, cw, ch, t, vernierProg, clamp(expand * 1.35), 0);
+
+      // Top Editorial Headline Centered/Balanced Above Cinema Stage
+      const headP = easeOutExpo((q - 0.08) / 0.42);
+      g.save();
+      g.globalAlpha = headP;
+      g.textAlign = 'center';
+      g.font = `600 16px ${FONT_MONO}`;
+      g.fillStyle = COL.champagne;
+      g.fillText('04  /  SEAMLESS FULL-FEATURE PLAYBACK · LEICA 35MM VERNIER', 960, 86);
+
+      g.font = `700 66px ${FONT_SANS}`;
+      g.fillStyle = COL.ivory;
+      g.fillText('看中哪段，原进度无缝续播整部。', 960, 162 + (1 - headP) * 28);
+      g.textAlign = 'left';
+      g.restore();
+    }
+
+    // ==========================================================================
+    // ACT V (6.60s – 8.00s): 品牌终章 · LOCAL VIDEO FEED 私人影院即刻点亮
+    // ==========================================================================
+    else {
+      const q = t - 6.60;
+      const enter = easeOutExpo(q / 0.38);
+
+      // Right Showcase Duo: Widescreen Ambilight Backdrop + Flagship Phone Foreground
+      g.save();
+      const showcaseX = lerp(1360, 1435, enter);
+      drawWidescreenCinema(
+        showcaseX + 42,
+        465,
+        780,
+        430,
+        t,
+        0.72,
+        enter * 0.94,
+        0
+      );
+      drawFlagshipPhone(
+        showcaseX - 240,
+        592,
+        312,
+        668,
+        t,
+        {
+          tilt: -0.042,
+          sceneA: 1,
+          sceneB: 1,
+          swipeProgress: 1,
+          speed2x: 1,
+          alpha: enter
+        }
+      );
+      g.restore();
+
+      // Left Scrim to guarantee ultra-clean Brand Lockup legibility
+      const scrim = g.createLinearGradient(0, 0, 1020, 0);
+      scrim.addColorStop(0, 'rgba(7,7,6,0.97)');
+      scrim.addColorStop(0.78, 'rgba(7,7,6,0.88)');
+      scrim.addColorStop(1, 'rgba(7,7,6,0)');
+      g.fillStyle = scrim;
+      g.fillRect(0, 0, 1040, H);
+
+      // Brand Emblem + Tracked Wordmark
+      const brandAlpha = easeOutExpo(q / 0.25);
+      g.save();
+      g.globalAlpha = brandAlpha;
+      drawBrandEmblem(g, 116, 150, 76, t);
+      g.font = `700 24px ${FONT_DISPLAY}`;
+      if ('letterSpacing' in g) g.letterSpacing = '4px';
+      g.fillStyle = COL.ivory;
+      g.fillText('LOCAL VIDEO FEED', 214, 184);
+      g.font = `600 14px ${FONT_MONO}`;
+      if ('letterSpacing' in g) g.letterSpacing = '2.5px';
+      g.fillStyle = COL.champagne;
+      g.fillText('PRIVATE CINEMA STREAM', 214, 210);
+      if ('letterSpacing' in g) g.letterSpacing = '0px';
+      g.restore();
+
+      // Hero Slogan
+      drawMaskedHeadline('本地硬盘，', 112, 434, 140, COL.ivory, q / 0.28, 700, -3);
+      drawMaskedHeadline(
+        '秒变视频流。',
+        112,
+        602,
+        140,
+        champagneGradient(g, 112, 476, 920, 614),
+        (q - 0.06) / 0.32,
+        700,
+        -3
+      );
+
+      // Sub-tagline & Open-Source Spec Bar (strictly bounded within x <= 935, zero overlap!)
+      const footAlpha = easeOutExpo((q - 0.14) / 0.34);
+      g.save();
+      g.globalAlpha = footAlpha;
+      g.font = `400 25px ${FONT_SANS}`;
+      g.fillStyle = COL.secondary;
+      g.fillText('刷片段发现高光 · 点整部沉浸观影 · 你的媒体始终留在本地', 116, 688);
+
+      // Architectural Badges (compact & well-spaced on the left stage)
+      let bx = 116;
+      for (const [acc, txt] of [
+        ['ANDROID 8.0+', '原生解码'],
+        ['GO SERVER', '零拷贝直传'],
+        ['APACHE 2.0', '开源自托管']
+      ]) {
+        const wUsed = drawPillBadge(bx, 742, txt, acc, footAlpha);
+        bx += wUsed + 12;
+      }
+
+      g.font = `500 20px ${FONT_MONO}`;
+      g.fillStyle = COL.champagne;
+      g.fillText('github.com/gitcrosstrack/local-video-feed', 118, 864);
+      g.restore();
+    }
+
+    // Subtle Cinema Letterbox Hairline Framing (Top & Bottom 1px Champagne Whisper)
+    g.fillStyle = 'rgba(214,181,124,0.14)';
+    g.fillRect(0, 0, W, 2);
+    g.fillRect(0, H - 2, W, 2);
+
+    g.restore();
+  };
+})();
+</script>
+</body>
+</html>

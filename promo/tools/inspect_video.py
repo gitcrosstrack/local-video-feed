@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import os
 import re
 import subprocess
 from fractions import Fraction
@@ -109,8 +110,8 @@ def main():
         r = run(['ffmpeg', '-hide_banner', '-v', 'error', '-y', '-i', str(video), '-vf', vf, '-frames:v', '1', '-update', '1', str(sheet)])
         if r.returncode or not sheet.exists():
             failures.append('contact sheet failed: ' + r.stderr[-2000:])
-        else: sheet_result = str(sheet)
-    report = {'video': str(video), 'passed': not failures, 'width': v['width'], 'height': v['height'], 'codec': v.get('codec_name'), 'pixel_format': v.get('pix_fmt'), 'fps': fps, 'duration': duration, 'frames': frames, 'has_audio': bool(audio), 'decoded': decode.returncode == 0, 'black_intervals': black, 'loudness': loudness, 'contact_sheet': sheet_result, 'failures': failures, 'warnings': warnings}
+        else: sheet_result = os.path.relpath(sheet, report_path.parent)
+    report = {'video': os.path.relpath(video, report_path.parent), 'passed': not failures, 'width': v['width'], 'height': v['height'], 'codec': v.get('codec_name'), 'pixel_format': v.get('pix_fmt'), 'fps': fps, 'duration': duration, 'frames': frames, 'has_audio': bool(audio), 'decoded': decode.returncode == 0, 'black_intervals': black, 'loudness': loudness, 'contact_sheet': sheet_result, 'failures': failures, 'warnings': warnings}
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=2))

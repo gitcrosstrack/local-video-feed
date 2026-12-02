@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/gitcrosstrack/local-video-feed/releases/tag/v0.1.4-dev">下载 Android APK</a> ·
   <a href="docs/QUICKSTART.md">开始部署</a> ·
-  <a href="docs/media/promo.mp4">观看 10 秒宣传片</a> ·
+  <a href="https://gitcrosstrack.github.io/local-video-feed/#film">观看 8 秒宣传片</a> ·
   <a href="README.en.md">English</a>
 </p>
 
@@ -20,7 +20,7 @@
   <img src="https://img.shields.io/badge/License-Apache--2.0-fe2c55" alt="Apache 2.0">
 </p>
 
-<a href="https://github.com/gitcrosstrack/local-video-feed/blob/main/docs/media/promo.mp4"><img src="docs/media/preview.gif" alt="硬盘里的文件变成视频流：刷片段，看整部。" width="100%"></a>
+<a href="https://gitcrosstrack.github.io/local-video-feed/#film"><img src="docs/media/preview.gif" alt="硬盘里的文件变成视频流：刷片段，看整部。" width="100%"></a>
 
 ## 让片库流动起来
 
@@ -64,12 +64,13 @@ Maven 网络不稳定时可追加 `-PuseMavenMirror=true`。当前发布为开�
 ## 文档与工程
 
 - [使用与部署](docs/QUICKSTART.md)
+- [更新日志](CHANGELOG.md)
 - [设计与架构](docs/DESIGN.md)
 - [API](docs/API.md) · [OpenAPI](docs/openapi.json)
 - [验证记录](docs/VALIDATION.md)
 - [宣传片可编辑工程](promo/)
 - [第三方依赖](docs/THIRD_PARTY_NOTICES.md)
 
-当前提供局域网原文件播放，不含实时转码、公网穿透或影视刮削。宣传片中的视频由程序原创绘制，界面采集自真实 Android 客户端。
+当前提供局域网原文件播放，不含实时转码、公网穿透或影视刮削。宣传片的场景和播放器 UI 由代码绘制。
 
 项目采用 [Apache License 2.0](LICENSE)。Android 播放引擎与其他第三方组件的许可见 [第三方说明](docs/THIRD_PARTY_NOTICES.md)；发布和再分发时请同时遵守相应条款。

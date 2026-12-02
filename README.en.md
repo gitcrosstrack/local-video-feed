@@ -6,7 +6,7 @@ Turn videos on your disks, USB drives and NAS into a scrollable Android feed. Di
 
 ![Local Video Feed](docs/media/hero.png)
 
-[Download Android APK](https://github.com/gitcrosstrack/local-video-feed/releases/tag/v0.1.4-dev) · [10-second film](docs/media/promo.mp4) · [中文](README.md)
+[Download Android APK](https://github.com/gitcrosstrack/local-video-feed/releases/tag/v0.1.4-dev) · [8-second film](https://gitcrosstrack.github.io/local-video-feed/#film) · [中文](README.md)
 
 - Randomized clip feed with a clip-only seek bar.
 - Dedicated full player with a complete timeline, fullscreen, temporary 2× speed and gesture controls.

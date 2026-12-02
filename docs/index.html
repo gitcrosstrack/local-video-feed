@@ -1,10 +1,82 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Video Feed · 本地硬盘，秒变视频流。</title><meta name="description" content="把硬盘、USB、NAS 里的视频变成可刷的片段。遇到喜欢的，从此刻继续看整部。开源 Android 客户端与轻量 Go 服务端。"><meta property="og:title" content="Local Video Feed · 本地硬盘，秒变视频流。"><meta property="og:image" content="https://gitcrosstrack.github.io/local-video-feed/media/hero.png"><meta name="theme-color" content="#0a0b0e">
-<style>
-:root{color-scheme:dark;--pink:#fe2c55;--ink:#f5f4f1;--muted:#92949e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0a0b0e;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}a{color:inherit;text-decoration:none}main,nav,footer{max-width:1200px;margin:auto;padding-left:36px;padding-right:36px}nav{height:100px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:.02em}.mark{width:32px;height:32px;border-radius:50%;background:var(--pink);display:grid;place-items:center}.mark:after{content:"";border-left:10px solid #0a0b0e;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:14px}.intro{padding-top:66px;padding-bottom:64px}h1{font-size:clamp(48px,6.5vw,88px);line-height:1.15;letter-spacing:-.05em;font-weight:650;margin:0 0 24px}h1 span{color:var(--pink)}.lead{font-size:22px;color:var(--muted);margin:0 0 34px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.button{display:inline-flex;gap:12px;align-items:center;padding:12px 22px;border:1px solid #ffffff24;border-radius:100px;font-weight:550;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px);background:#ffffff0a}.button.primary{background:var(--pink);border-color:var(--pink);color:white}.film{border-radius:20px;overflow:hidden;border:1px solid #ffffff1b;background:#0b0c10;box-shadow:0 35px 100px #0006}.film video{display:block;width:100%;height:auto}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:52px;padding:88px 0 80px}.features h2{font-size:26px;font-weight:550;margin:0 0 12px}.features p{margin:0;color:var(--muted);font-size:16px;max-width:300px}.rule{height:1px;background:#ffffff18}.foot{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;padding:36px 0 48px}.foot a:hover{color:white}@media(max-width:680px){main,nav,footer{padding-left:22px;padding-right:22px}nav{height:80px}.navlinks{gap:18px}.intro{padding:44px 0 44px}.lead{font-size:18px}.features{grid-template-columns:1fr;gap:34px;padding:54px 0}.features p{max-width:none}.foot{display:grid;gap:8px}.film{border-radius:12px}}
-</style></head><body>
-<nav><a class="brand" href="./"><i class="mark"></i>Local Video Feed</a><div class="navlinks"><a href="https://github.com/gitcrosstrack/local-video-feed">GitHub ↗</a><a href="https://github.com/gitcrosstrack/local-video-feed/blob/main/docs/QUICKSTART.md">部署</a></div></nav>
-<main><section class="intro"><h1>本地硬盘，<br><span>秒变视频流。</span></h1><p class="lead">把硬盘、USB 与 NAS 里的视频，刷起来。</p><div class="actions"><a class="button primary" href="https://github.com/gitcrosstrack/local-video-feed/releases/tag/v0.1.4-dev">下载 Android APK <span>↓</span></a><a class="button" href="https://github.com/gitcrosstrack/local-video-feed">查看源码 ↗</a></div></section>
-<section class="film"><video src="media/promo.mp4" poster="media/hero.png" autoplay muted loop playsinline controls aria-label="Local Video Feed 10 秒宣传片"></video></section>
-<section class="features"><article><h2>随手发现。</h2><p>片库打散成可刷的片段。喜欢就留下，不喜欢就划走。</p></article><article><h2>继续看整部。</h2><p>从心动的那一刻进入独立播放器，完整进度，原文件画质。</p></article><article><h2>留在你这里。</h2><p>硬盘、USB、NAS。轻量服务直传，媒体与状态由你掌握。</p></article></section><div class="rule"></div></main>
-<footer><div class="foot"><span>Local Video Feed · Android × NAS</span><span><a href="https://github.com/gitcrosstrack/local-video-feed/blob/main/LICENSE">Apache 2.0</a> · <a href="https://github.com/gitcrosstrack/local-video-feed/releases">开发预览版</a></span></div></footer>
-</body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Local Video Feed · 本地硬盘，秒变视频流。</title>
+  <meta name="description" content="把硬盘、U 盘与 NAS 里的视频变成可刷的片段。遇到喜欢的，从当前进度接着看整部。">
+  <meta property="og:title" content="Local Video Feed · 本地硬盘，秒变视频流。">
+  <meta property="og:description" content="把硬盘、U 盘与 NAS 里的视频变成可刷的片段。">
+  <meta property="og:image" content="https://gitcrosstrack.github.io/local-video-feed/media/poster.jpg">
+  <meta name="theme-color" content="#0b0a09">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0a09;--ink:#f3efe6;--muted:#bcb3a5;--gold:#d6b57c;--line:#d6b57c38}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 70% 0%,#241b10 0%,transparent 42rem),var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    nav,main,footer{max-width:1200px;margin:auto;padding-inline:clamp(20px,4vw,44px)}
+    nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding-block:16px}
+    .brand,.navlinks,.actions{display:flex;align-items:center}
+    .brand{gap:10px;font-weight:650;letter-spacing:.02em}
+    .mark{width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+    .mark::after{content:"";border-left:9px solid var(--ink);border-block:6px solid transparent;margin-left:2px}
+    .navlinks{gap:22px;color:var(--muted);font-size:14px}
+    .navlinks a:hover,footer a:hover{color:var(--ink)}
+    .intro{padding-block:clamp(32px,6vw,76px) clamp(24px,4vw,48px)}
+    h1{font-size:clamp(38px,6.5vw,80px);line-height:1.13;letter-spacing:-.04em;font-weight:700;margin:0 0 18px}
+    h1 span{display:inline-block;color:var(--gold)}
+    .lead{font-size:clamp(16px,2.2vw,21px);color:var(--muted);margin:0 0 24px}
+    .actions{gap:10px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--line);border-radius:100px;font-weight:600;transition:background .2s}
+    .button:hover{background:#d6b57c18}
+    .button.primary{background:var(--gold);border-color:var(--gold);color:#171109}
+    .button.primary:hover{background:#ead2a4}
+    .film{border-radius:clamp(10px,2vw,20px);overflow:hidden;border:1px solid var(--line);background:#090807;box-shadow:0 24px 80px #0008;scroll-margin-top:16px}
+    .film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,4vw,52px);padding-block:clamp(36px,7vw,80px)}
+    .features h2{font-size:clamp(19px,2.3vw,27px);font-weight:600;margin:0 0 7px}
+    .features p{margin:0;color:var(--muted)}
+    .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:24px 36px}
+    @media(max-width:640px){.navlinks{gap:15px}.features{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+  </style>
+</head>
+<body>
+  <nav aria-label="主导航">
+    <a class="brand" href="./"><i class="mark" aria-hidden="true"></i>Local Video Feed</a>
+    <div class="navlinks">
+      <a href="https://github.com/gitcrosstrack/local-video-feed">GitHub ↗</a>
+      <a href="https://github.com/gitcrosstrack/local-video-feed/blob/main/docs/QUICKSTART.md">部署</a>
+    </div>
+  </nav>
+  <main>
+    <section class="intro">
+      <h1>本地硬盘，<span>秒变视频流。</span></h1>
+      <p class="lead">在 Android 上刷硬盘、U 盘与 NAS 里的视频。</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/gitcrosstrack/local-video-feed/releases/tag/v0.1.4-dev">下载 Android APK <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#film">观看 8 秒宣传片</a>
+      </div>
+    </section>
+    <section class="film" id="film" aria-label="宣传片">
+      <video src="media/promo.mp4?v=8s" poster="media/poster.jpg" width="1920" height="1080" preload="metadata" muted loop playsinline controls aria-label="Local Video Feed 8 秒宣传片"></video>
+    </section>
+    <section class="features" aria-label="主要功能">
+      <article><h2>上滑发现片段</h2><p>打散片库来刷，长按 2× 倍速，双击喜欢。</p></article>
+      <article><h2>接着看整部</h2><p>从当前进度续播，支持全屏和手势控制。</p></article>
+      <article><h2>随时回看</h2><p>从收藏或足迹找回刷过的影片。</p></article>
+    </section>
+  </main>
+  <footer><div class="foot">
+    <span>Local Video Feed</span>
+    <span><a href="https://github.com/gitcrosstrack/local-video-feed/blob/main/CHANGELOG.md">更新日志</a> · <a href="https://github.com/gitcrosstrack/local-video-feed/blob/main/LICENSE">Apache 2.0</a></span>
+  </div></footer>
+  <script>
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.querySelector("#film video").play().catch(() => {});
+    }
+  </script>
+</body>
+</html>

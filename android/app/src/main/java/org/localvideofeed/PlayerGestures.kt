@@ -14,11 +14,23 @@ import kotlin.math.abs
 
 internal enum class PlayerDrag { BRIGHTNESS, VOLUME, SEEK }
 
-internal fun Modifier.playerGestures(key: Any, fullscreen: Boolean, clean: Boolean, locked: Boolean,
-    scope: CoroutineScope, singleTap: (Float) -> Unit, doubleTap: (Float) -> Unit,
-    hold: (Boolean) -> Unit, pinch: (Boolean) -> Unit, dragStart: (PlayerDrag) -> Unit,
-    drag: (PlayerDrag, Float) -> Unit, dragEnd: (PlayerDrag) -> Unit,
-    feedDrag: () -> Unit, interacting: (Boolean) -> Unit, dragCancel: (PlayerDrag) -> Unit = {}): Modifier = pointerInput(key, fullscreen, clean, locked) {
+internal fun Modifier.playerGestures(
+    key: Any,
+    fullscreen: Boolean,
+    clean: Boolean,
+    locked: Boolean,
+    scope: CoroutineScope,
+    singleTap: (Float) -> Unit,
+    doubleTap: (Float, Offset) -> Unit,
+    hold: (Boolean) -> Unit,
+    pinch: (Boolean) -> Unit,
+    dragStart: (PlayerDrag) -> Unit,
+    drag: (PlayerDrag, Float) -> Unit,
+    dragEnd: (PlayerDrag) -> Unit,
+    feedDrag: () -> Unit,
+    interacting: (Boolean) -> Unit,
+    dragCancel: (PlayerDrag) -> Unit = {}
+): Modifier = pointerInput(key, fullscreen, clean, locked) {
     var tapJob: Job? = null
     var lastTap = 0L
     try {
@@ -66,7 +78,11 @@ internal fun Modifier.playerGestures(key: Any, fullscreen: Boolean, clean: Boole
                         if (held) change.consume()
                         kind?.let { type ->
                             change.consume()
-                            drag(type, if (type == PlayerDrag.SEEK) delta.x / size.width.coerceAtLeast(1) else -delta.y / size.height.coerceAtLeast(1))
+                            drag(
+                                type,
+                                if (type == PlayerDrag.SEEK) delta.x / size.width.coerceAtLeast(1)
+                                else -delta.y / size.height.coerceAtLeast(1)
+                            )
                         }
                     }
                     if (pressed == 0) {
@@ -75,16 +91,28 @@ internal fun Modifier.playerGestures(key: Any, fullscreen: Boolean, clean: Boole
                         if (!moved && !multi && android.os.SystemClock.uptimeMillis() - down.uptimeMillis < viewConfiguration.longPressTimeoutMillis) {
                             val x = last.x / size.width.coerceAtLeast(1)
                             if (down.uptimeMillis - lastTap < viewConfiguration.doubleTapTimeoutMillis && lastTap > 0) {
-                                tapJob?.cancel(); lastTap = 0; doubleTap(x)
+                                tapJob?.cancel(); lastTap = 0; doubleTap(x, last)
                             } else {
                                 lastTap = down.uptimeMillis
-                                tapJob?.cancel(); tapJob = scope.launch { delay(viewConfiguration.doubleTapTimeoutMillis); singleTap(x) }
+                                tapJob?.cancel()
+                                tapJob = scope.launch {
+                                    delay(viewConfiguration.doubleTapTimeoutMillis)
+                                    singleTap(x)
+                                }
                             }
                         }
                         break
                     }
                 }
-            } finally { if (held) hold(false); kind?.let { dragCancel(it) }; interacting(false) }
+            } finally {
+                if (held) hold(false)
+                kind?.let { dragCancel(it) }
+                interacting(false)
+            }
         }
-    } finally { tapJob?.cancel(); hold(false); interacting(false) }
+    } finally {
+        tapJob?.cancel()
+        hold(false)
+        interacting(false)
+    }
 }

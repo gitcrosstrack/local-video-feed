@@ -84,6 +84,14 @@ internal class FootprintStore(context: Context) : SQLiteOpenHelper(context.appli
             if (c.moveToFirst() && !c.isNull(0)) c.getBlob(0).let { BitmapFactory.decodeByteArray(it,0,it.size) } else null
         }
     } }
+    suspend fun thumbnailForAsset(base: String, assetId: String): Bitmap? = withContext(Dispatchers.IO) { lock.withLock {
+        readableDatabase.rawQuery(
+            "SELECT image FROM visits WHERE server=? AND asset=? AND image IS NOT NULL ORDER BY visited_at DESC,rowid DESC LIMIT 1",
+            arrayOf(serverKey(base), assetId)
+        ).use { c ->
+            if (c.moveToFirst() && !c.isNull(0)) c.getBlob(0).let { BitmapFactory.decodeByteArray(it, 0, it.size) } else null
+        }
+    } }
     suspend fun stats(): CacheStats = withContext(Dispatchers.IO) { lock.withLock {
         readableDatabase.rawQuery("SELECT count(*),count(image),COALESCE(sum(length(image)),0) FROM visits", null).use { c ->
             c.moveToFirst(); CacheStats(c.getInt(0),c.getInt(1),c.getLong(2),app.cacheDir.listFiles()?.filter { it.name.startsWith("lvf-sub-") }?.sumOf { it.length() } ?: 0,
